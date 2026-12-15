@@ -19,7 +19,8 @@ body > .app { flex: 1 1 0; min-height: 0; height: auto; }
 #gtnhToolStrip > button { flex: 0 0 auto; min-height: 44px; height: auto; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
 #gtnhToolStrip #toolMore { min-width: 44px; font-size: 24px; line-height: 1; padding: 0 8px; margin-left: auto; }
 #gtnhToolStrip .workspaceUpdate { border-color: var(--accent); color: var(--accent); }
-#toolDb { font-size: inherit; color: inherit; }
+#gtnhToolStrip #toolNei { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+#toolDb { display: inline-block; max-width: min(38vw, 230px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; font-size: inherit; color: inherit; }
 .atlasMenu { position: fixed; inset: auto; margin: 0; z-index: 1000020; width: 340px; padding: 4px; background: var(--atlas-surface-raised); color: var(--text); border: 1px solid var(--atlas-border); border-radius: 6px; box-shadow: 0 8px 24px #0008; overflow: auto; overscroll-behavior: contain; }
 .atlasMenu[hidden] { display: none; }
 .atlasMenu button, .atlasMenu a { display: block; width: 100%; min-height: 44px; height: auto; padding: 10px 12px; text-align: left; color: var(--text); text-decoration: none; border: 0; border-radius: 3px; background: transparent; font-size: 14px; line-height: 1.4; }
@@ -91,6 +92,7 @@ button, summary { cursor: pointer; }
 .pickerSearchBar { display: flex; align-items: end; gap: 10px; position: sticky; top: -1px; background: var(--atlas-surface); z-index: 2; padding: 2px 0 8px; }
 .pickerSearchBar label { flex: 1; min-width: 0; }
 .pickerSearchBar > button { margin-bottom: 8px; }
+#itemPickerDialog .atlasDialogActions { position: sticky; bottom: 0; z-index: 2; background: var(--atlas-surface); border-top: 1px solid var(--atlas-border); padding: 8px 0 2px; margin-bottom: 0; }
 .pickerFilters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .pickerFilters label { flex: 1 1 120px; margin: 4px 0; }
 .pickerFilters select { padding: 8px; min-height: 44px; width: 100%; background: var(--atlas-surface); color: var(--text); border: 1px solid var(--atlas-border); border-radius: 4px; font-size: 16px; }

@@ -73,7 +73,9 @@ function install() {
   };
   window.addEventListener("gtnh-dataset-selected", updateDataset); updateDataset();
   checkOfflineUpdate(() => { const button = document.getElementById("toolOffline"); button.textContent = "Offline · update ready"; moreButton.classList.add("workspaceUpdate"); moreButton.setAttribute("aria-label", "More tools · update ready"); }).catch(() => {});
-  if (getPreference("gtnhnei_help_seen") === "always") setTimeout(showHelp, 550);
+  const helpSeen = getPreference("gtnhnei_help_seen");
+  if (helpSeen === "always") setTimeout(showHelp, 550);
+  else if (!helpSeen) setTimeout(() => { showHelp(); setPreference("gtnhnei_help_seen", "1"); }, 550);
   document.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.target.closest("input, textarea, select, [contenteditable], dialog, [role=dialog], [role=menu]") || document.querySelector("dialog[open], #gtnhCalcOverlay.show, #gtnhMatCalcOverlay.show")) return;
     const key = event.key.toLowerCase();

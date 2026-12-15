@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 const mana = "i:Botania:storage:3";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 async function ready(page) {
   await page.goto(`./?dataset=gtnh-2.9.0&item=${encodeURIComponent(mana)}&view=usage`);
   await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();

@@ -26,7 +26,7 @@ async function register() {
 export async function saveOffline(dataset, onStatus = () => {}) {
   onStatus("Saving the application for offline use…");
   await register();
-  await loadVerifiedDatabase(dataset, undefined, { onStatus: (phase, text) => onStatus(text) });
+  await loadVerifiedDatabase(dataset, undefined, { onStatus: (phase, text) => onStatus(text), awaitSave: true });
   onStatus(`Saving and verifying ${dataset.label} icons. This may take a moment…`);
   const response = await fetch(new URL(dataset.atlasUrl, base), { cache: "reload" });
   if (!response.ok) throw new Error(`Icons could not download (HTTP ${response.status}).`);

@@ -33,10 +33,24 @@
     }
   }
 
-  const mo = new MutationObserver(markExportTabs);
-  mo.observe(document.documentElement, { childList: true, subtree: true });
+  let scheduled = false;
+  const scheduleMark = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; markExportTabs(); });
+  };
+  const mo = new MutationObserver(scheduleMark);
+  const watchOverlay = () => {
+    const overlay = document.getElementById("gtnhCalcOverlay");
+    if (!overlay) return false;
+    mo.observe(overlay, { childList: true, subtree: true });
+    markExportTabs();
+    return true;
+  };
+  if (!watchOverlay()) {
+    const overlayWait = setInterval(() => { if (watchOverlay()) clearInterval(overlayWait); }, 500);
+  }
 
-  window.addEventListener("load", markExportTabs);
+  window.addEventListener("load", () => { if (!watchOverlay()) markExportTabs(); });
   window.addEventListener("resize", markExportTabs);
-  setInterval(markExportTabs, 800);
 })();

@@ -296,8 +296,8 @@
       const href = String(el.getAttribute?.("href") || "");
 
       if (t === "flow" || t === "diagram" || t === "gtnh flow" || href.includes("flow.html")) {
-        el.textContent = "gtnh-flow";
-        if (el.tagName === "A") el.setAttribute("href", "#gtnh-flow");
+        if (el.textContent !== "gtnh-flow") el.textContent = "gtnh-flow";
+        if (el.tagName === "A" && el.getAttribute("href") !== "#gtnh-flow") el.setAttribute("href", "#gtnh-flow");
       }
     });
   }
@@ -375,8 +375,18 @@
     renderFlow();
   }, true);
 
-  setInterval(ensureButtonName, 500);
-  window.addEventListener("load", ensureButtonName);
+  const buttonObserver = new MutationObserver(ensureButtonName);
+  const watchCalcOverlay = () => {
+    const ov = document.getElementById("gtnhCalcOverlay");
+    if (!ov) return false;
+    buttonObserver.observe(ov, { childList: true, subtree: true });
+    ensureButtonName();
+    return true;
+  };
+  if (!watchCalcOverlay()) {
+    const overlayWait = setInterval(() => { if (watchCalcOverlay()) clearInterval(overlayWait); }, 500);
+  }
+  window.addEventListener("load", () => { if (!watchCalcOverlay()) ensureButtonName(); });
 
   window.GTNH_FLOW_REAL = {
     buildRealYaml,

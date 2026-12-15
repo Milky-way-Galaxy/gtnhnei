@@ -9,14 +9,15 @@ export class RecipeCatalog {
   constructor(repository, dataset = { id: "legacy", label: "Bundled data (version unverified)" }, { deferIndexes = false } = {}) {
     this.repository = repository;
     this.dataset = dataset;
-    this.goods = [...repository.items].map(ptr => repository.GetObject(ptr, Item))
-      .concat([...repository.fluids].map(ptr => repository.GetObject(ptr, Fluid)));
+    this.goods = [...repository.items].map(ptr => repository.GetObject(ptr, Item)).filter(Boolean)
+      .concat([...repository.fluids].map(ptr => repository.GetObject(ptr, Fluid)).filter(Boolean));
     this.byName = new Map();
     this.byCompact = new Map();
     this.recipeCache = new Map();
     if (!deferIndexes) for (const good of this.goods) this.indexGood(good);
   }
   indexGood(good) {
+      if (!good) return;
       const name = (good.name || good.id).toLowerCase();
       const matches = this.byName.get(name) || [];
       matches.push(good);
@@ -32,10 +33,11 @@ export class RecipeCatalog {
     return catalog;
   }
   describe(good) {
+    if (!good) return { id: "unknown", name: "unknown", type: "item", unit: "items", iconId: null, mod: "", stackSize: null };
     return { id: good.id, name: good.name || good.id, type: good instanceof Fluid ? "fluid" : good instanceof OreDict ? "ore" : "item",
       unit: good instanceof Fluid ? "L" : "items", iconId: good.iconId ?? null, mod: good.mod ?? "",
       stackSize: good instanceof Item ? good.stackSize : null,
-      alternatives: good instanceof OreDict ? good.items.map(item => ({ id: item.id, name: item.name })) : undefined };
+      alternatives: good instanceof OreDict ? (good.items || []).map(item => ({ id: item?.id, name: item?.name })).filter(entry => entry.id) : undefined };
   }
   matches(query) { return this.byName.get(String(query).trim().toLowerCase()) || []; }
   resolve(query) {
@@ -50,23 +52,24 @@ export class RecipeCatalog {
       this.goods.find(good => (good.name || "").toLowerCase().includes(String(query).toLowerCase()));
   }
   recipes(good, mode = "production") {
-    return [...(good[mode] || [])].map(ptr => this.recipe(this.repository.GetObject(ptr, Recipe)));
+    return [...(good?.[mode] || [])].map(ptr => this.recipe(this.repository.GetObject(ptr, Recipe))).filter(Boolean);
   }
   recipe(raw) {
+    if (!raw) return null;
     if (this.recipeCache.has(raw.id)) return this.recipeCache.get(raw.id);
     const inputs = [], outputs = [];
-    for (const io of raw.items) {
+    for (const io of raw.items || []) {
       const entry = { ...this.describe(io.goods), amount: io.amount, probability: io.probability, slot: io.slot };
       ([RecipeIoType.ItemOutput, RecipeIoType.FluidOutput].includes(io.type) ? outputs : inputs).push(entry);
     }
     const gt = raw.gtRecipe;
-    const recipe = { id: raw.id, datasetId: this.dataset.id, machine: raw.recipeType.name, shapeless: raw.recipeType.shapeless,
+    const recipe = { id: raw.id, datasetId: this.dataset.id, machine: raw.recipeType?.name ?? "Unknown Machine", shapeless: raw.recipeType?.shapeless ?? false,
       durationTicks: gt?.durationTicks > 0 ? gt.durationTicks : null,
       voltage: gt ? gt.voltage : null, amperage: gt ? gt.amperage : null,
       eut: gt && gt.voltage >= 0 && gt.amperage > 0 ? gt.voltage * gt.amperage : null,
       tier: gt ? tierName(gt.voltage) : null, circuitConflicts: gt?.circuitConflicts ?? null, specialValue: gt?.specialValue ?? null, inputs, outputs,
-      crafters: [...raw.recipeType.singleblocks, ...raw.recipeType.multiblocks].filter(Boolean).map(good => ({ id: good.id, name: good.name })),
-      metadata: gt ? gt.metadata.map(value => ({ key: value.key, value: value.value })) : [] };
+      crafters: [...(raw.recipeType?.singleblocks || []), ...(raw.recipeType?.multiblocks || [])].filter(Boolean).map(good => ({ id: good?.id, name: good?.name ?? good?.id })),
+      metadata: gt ? (gt.metadata || []).map(value => ({ key: value.key, value: value.value })) : [] };
     this.recipeCache.set(raw.id, recipe);
     return recipe;
   }

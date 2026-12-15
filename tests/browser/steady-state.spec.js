@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 for (const version of ["2.8.0", "2.9.0"]) test(`real ${version} returned-cell loop requires explicit stock and exports format 4`, async ({ page }, info) => {
   test.setTimeout(90000);
   await page.goto(`./?dataset=gtnh-${version}`); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); await page.locator("#toolCalc").click();

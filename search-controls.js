@@ -1,10 +1,11 @@
 import { Fluid } from "./dist/repository.js";
 export const defaultSearchFilters = { type: "all", mod: "", sort: "default", productionOnly: false };
+const nameCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 export function filterGoods(goods, filters = defaultSearchFilters) {
   const filtered = goods.filter(good => (filters.type !== "fluid" || good instanceof Fluid) &&
     (filters.type !== "item" || !(good instanceof Fluid)) && (!filters.mod || good.mod === filters.mod) &&
     (!filters.productionOnly || good.production.length > 0));
-  const compare = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+  const compare = nameCollator;
   if (filters.sort !== "default") filtered.sort((a, b) => compare.compare(filters.sort === "mod" ? a.mod : filters.sort === "id" ? a.id : a.name,
     filters.sort === "mod" ? b.mod : filters.sort === "id" ? b.id : b.name) || a.id.localeCompare(b.id));
   return filtered;

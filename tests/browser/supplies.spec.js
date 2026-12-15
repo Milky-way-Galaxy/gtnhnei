@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const target = "f:gregtech:liquid_epichlorhydrin";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 for (const [version, route] of [["2.8.0", "r~7CR1mklsMhyejhfODug_QQ=="], ["2.9.0", "r~RgUYVgBcPJmt4u3DO2ZYIg=="]]) {
   test(`real ${version} supplies integrate two hours, retain checks and scale to installed capacity`, async ({ page }, info) => {
     test.setTimeout(90000);

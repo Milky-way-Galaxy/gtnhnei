@@ -5,3 +5,8 @@ export function iconCacheKey(dataset, base) {
   url.search = `atlas=${dataset.atlasSha256}`; url.hash = "";
   return url.href;
 }
+export function atlasTileCacheKey(tile, base) {
+  const url = new URL(tile.url, base);
+  url.search = `atlas=${tile.sha256}`; url.hash = "";
+  return url.href;
+}

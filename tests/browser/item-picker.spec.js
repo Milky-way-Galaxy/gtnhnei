@@ -9,7 +9,7 @@ test("NEI picker browses icons without typing and selects the exact fluid with l
   await expect(page.locator("#pickerNext")).toBeEnabled();
   await page.locator("#pickerType").selectOption("fluid"); await page.locator("#pickerSearch").fill("epichl");
   const choice = page.locator(`[data-pick-good="${epi}"]`); await expect(choice).toBeVisible();
-  expect(await choice.locator(".pickerIcon").evaluate(icon => getComputedStyle(icon).backgroundImage)).toContain("atlas");
+  expect(await choice.locator(".pickerIcon").evaluate(icon => getComputedStyle(icon).backgroundImage)).toContain("tile-");
   await page.screenshot({ path: info.outputPath("nei-product-picker.png") });
   await choice.click(); await expect(page.locator("#itemPickerDialog")).not.toBeVisible();
   await expect(page.locator("#calcTarget")).toHaveValue(epi); await expect(page.locator("#calcUnit")).toHaveValue("L");

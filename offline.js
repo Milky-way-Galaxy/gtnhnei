@@ -1,11 +1,20 @@
 import { databaseCache, databaseKey, loadVerifiedDatabase } from "./database-cache.js";
-import { ICON_CACHE, SHELL_PREFIX, iconCacheKey } from "./offline-paths.js";
+import { ICON_CACHE, SHELL_PREFIX, iconCacheKey, atlasTileCacheKey } from "./offline-paths.js";
 const base = new URL("./", import.meta.url);
 export async function offlineStatus(dataset) {
   const registration = await navigator.serviceWorker?.getRegistration(base.href);
   const entries = await databaseCache.list().catch(() => []);
   const recipes = entries.find(entry => entry.key === databaseKey(dataset));
-  const icons = globalThis.caches ? !!await (await caches.open(ICON_CACHE)).match(iconCacheKey(dataset, base)) : false;
+  let icons = false;
+  if (globalThis.caches) {
+    const cache = await caches.open(ICON_CACHE);
+    if (dataset.atlasTiles?.tiles?.length) {
+      icons = true;
+      for (const tile of dataset.atlasTiles.tiles) {
+        if (!await cache.match(atlasTileCacheKey(tile, base))) { icons = false; break; }
+      }
+    } else icons = !!await cache.match(iconCacheKey(dataset, base));
+  }
   return { app: !!registration?.active, update: !!registration?.waiting, recipes, icons };
 }
 async function register() {
@@ -28,12 +37,24 @@ export async function saveOffline(dataset, onStatus = () => {}) {
   await register();
   await loadVerifiedDatabase(dataset, undefined, { onStatus: (phase, text) => onStatus(text), awaitSave: true });
   onStatus(`Saving and verifying ${dataset.label} icons. This may take a moment…`);
-  const response = await fetch(new URL(dataset.atlasUrl, base), { cache: "reload" });
-  if (!response.ok) throw new Error(`Icons could not download (HTTP ${response.status}).`);
-  const buffer = await response.arrayBuffer();
-  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buffer))].map(value => value.toString(16).padStart(2, "0")).join("");
-  if (hash !== dataset.atlasSha256) throw new Error("Icon checksum differs from this dataset. No offline icons were saved.");
-  await (await caches.open(ICON_CACHE)).put(iconCacheKey(dataset, base), new Response(buffer, { headers: { "Content-Type": "image/webp" } }));
+  if (dataset.atlasTiles?.tiles?.length) {
+    const cache = await caches.open(ICON_CACHE);
+    for (const tile of dataset.atlasTiles.tiles) {
+      const response = await fetch(new URL(tile.url, base), { cache: "reload" });
+      if (!response.ok) throw new Error(`Icons could not download (HTTP ${response.status}).`);
+      const buffer = await response.arrayBuffer();
+      const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buffer))].map(value => value.toString(16).padStart(2, "0")).join("");
+      if (hash !== tile.sha256) throw new Error("Icon tile checksum differs from this dataset. No offline icons were saved.");
+      await cache.put(atlasTileCacheKey(tile, base), new Response(buffer, { headers: { "Content-Type": "image/webp" } }));
+    }
+  } else {
+    const response = await fetch(new URL(dataset.atlasUrl, base), { cache: "reload" });
+    if (!response.ok) throw new Error(`Icons could not download (HTTP ${response.status}).`);
+    const buffer = await response.arrayBuffer();
+    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", buffer))].map(value => value.toString(16).padStart(2, "0")).join("");
+    if (hash !== dataset.atlasSha256) throw new Error("Icon checksum differs from this dataset. No offline icons were saved.");
+    await (await caches.open(ICON_CACHE)).put(iconCacheKey(dataset, base), new Response(buffer, { headers: { "Content-Type": "image/webp" } }));
+  }
   const status = await offlineStatus(dataset);
   if (!status.recipes || !status.icons) throw new Error("Browser storage could not retain the complete version. Free storage and retry.");
   return status;

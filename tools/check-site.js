@@ -30,5 +30,6 @@ for (const dataset of manifest.datasets.filter(value=>value.available)) {
     await access(resolve(root, dataset.supplementalUrl));
     JSON.parse(await readFile(resolve(root, dataset.supplementalUrl), "utf8"));
   }
+  for (const tile of dataset.atlasTiles?.tiles || []) await access(resolve(root, tile.url));
 }
 console.log(`Static site valid: ${files.length} local assets, ${checked.size} JavaScript modules/scripts. No bundling needed for GitHub Pages.`);

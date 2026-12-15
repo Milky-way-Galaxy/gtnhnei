@@ -15,7 +15,7 @@ test("material search and fluid filters keep calculations and exports unchanged"
  await expect(page.locator("#plannerMaterialRows tbody tr")).toHaveCount(fluids.length);
  await page.locator("#plannerMaterialFind").fill(fluids[0].id); await expect(page.locator("#plannerMaterialRows tbody tr")).toHaveCount(1);
  await expect(page.locator("#plannerMaterialMatches")).toContainText(`1 of ${before.plan.materials.length}`);
- expect(await page.locator("#plannerMaterialRows .plannerGoodIcon").evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("atlas");
+ expect(await page.locator("#plannerMaterialRows .plannerGoodIcon").evaluate(el=>getComputedStyle(el).backgroundImage)).toContain("tile-");
  await page.screenshot({path:info.outputPath("materials-workbench.png")});
  await page.locator("#plannerMaterialFind").fill("cannot-match-this-material"); await expect(page.locator("#plannerMaterialRows")).toContainText("complete calculation and exports are unchanged");
  await page.locator("#plannerMaterialReset").click(); await expect(page.locator("#plannerMaterialRows tbody tr")).toHaveCount(before.plan.materials.length);

@@ -15,7 +15,7 @@ test("only verified available dataset selections are accepted; 2.8.4 never falls
   assert.throws(() => validateManifest(duplicate), /Duplicate/);
 });
 test("the shipped binary and icon atlas match their version manifest hashes", async () => {
-  for (const entry of manifest.datasets.filter(value=>value.available)) for (const [file, expected] of [[entry.dataUrl, entry.sha256], [entry.atlasUrl, entry.atlasSha256], ...(entry.supplementalUrl ? [[entry.supplementalUrl, entry.supplementalSha256]] : [])]) {
+  for (const entry of manifest.datasets.filter(value=>value.available)) for (const [file, expected] of [[entry.dataUrl, entry.sha256], [entry.atlasUrl, entry.atlasSha256], ...(entry.supplementalUrl ? [[entry.supplementalUrl, entry.supplementalSha256]] : []), ...(entry.atlasTiles ? entry.atlasTiles.tiles.map(tile => [tile.url, tile.sha256]) : [])]) {
     const bytes = readFileSync(new URL("../" + file, import.meta.url));
     assert.equal(createHash("sha256").update(bytes).digest("hex"), expected);
   }
@@ -30,6 +30,10 @@ test("unverified data descriptors and remote/traversal asset paths are rejected"
     const copy = structuredClone(manifest); Object.assign(copy.datasets[0], patch);
     assert.throws(() => validateManifest(copy));
   }
+  const badTile = structuredClone(manifest); badTile.datasets[0].atlasTiles.tiles[0].sha256 = "bad";
+  assert.throws(() => validateManifest(badTile));
+  const badTileUrl = structuredClone(manifest); badTileUrl.datasets[0].atlasTiles.tiles[0].url = "../tile.webp";
+  assert.throws(() => validateManifest(badTileUrl));
 });
 test("versioned plans round trip and cannot import into a different version or changed export", () => {
   const state = normalizePlannerState({ target: "Water", amount: 5, unit: "L", routeChoices: { "f:minecraft:water": "recipe-id" }, settings: { waterFree: false } });

@@ -17,7 +17,27 @@
   --tooltip-bg: #111c29;
   --tooltip-line: #7389a1;
 }
-:root[data-theme=nei-classic] { --accent: #d8d8d8; --accent-soft: #ffffff14; }
+:root[data-theme=nei-classic] {
+  color-scheme: light;
+  --bg: #b8b8b8;
+  --panel: #c6c6c6;
+  --panel2: #bebebe;
+  --panel3: #8b8b8b;
+  --panel4: #d3d3d3;
+  --text: #1b1b1b;
+  --muted: #454545;
+  --line: #555555;
+  --control-line: #373737;
+  --accent: #323b77;
+  --accent-soft: #323b7722;
+  --good: #234a26;
+  --warn: #644200;
+  --danger: #7a1d12;
+  --tooltip-bg: #100010;
+  --tooltip-line: #6a3df0;
+  --tooltip-text: #ffffff;
+  --tooltip-muted: #d8d8d8;
+}
 :root[data-theme=nei-classic] .recipe {
   --bg: #b4b4b4;
   --panel: #c6c6c6;
@@ -55,5 +75,5 @@
 .themeOption small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; margin-top: 4px; }
 .themePreview { width: 40px; height: 40px; flex: none; border: 1px solid #d9ae57; border-radius: 3px; background: #26282b; }
 [data-theme-option=atlas-classic] .themePreview { background: #111c29; border-color: #79dfce; }
-[data-theme-option=nei-classic] .themePreview { background: #8b8b8b; border: 5px solid; border-color: #373737 #fff #fff #373737; border-radius: 0; box-shadow: 0 0 0 1px #666; }
+[data-theme-option=nei-classic] .themePreview { background: #c6c6c6; border: 5px solid; border-color: #f5f5f5 #555 #555 #f5f5f5; border-radius: 0; box-shadow: inset 0 0 0 5px #8b8b8b, 0 0 0 1px #666; }
 @media (max-width: 360px) { #atlasThemeDialog .themeOption { gap: 8px; } .themePreview { width: 28px; height: 36px; } }

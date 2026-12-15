@@ -593,6 +593,8 @@ function renderRecipes(obj, mode, push = true, linkedRecipeId = null) {
   link.addEventListener("click", () => itemActionsMenu.close(true)); itemActionsMenu.element.appendChild(link);
   const compare = document.createElement("button"); compare.type = "button"; compare.id = "compareCurrentItem"; compare.role = "menuitem"; compare.textContent = "Compare versions";
   compare.addEventListener("click", () => { itemActionsMenu.close(true); openVersionComparison(window.GTNH_CATALOG, obj.id, mode === "Usage" ? "consumption" : "production"); }); itemActionsMenu.element.appendChild(compare);
+  const copyName = document.createElement("button"); copyName.type = "button"; copyName.id = "copyCurrentItemName"; copyName.role = "menuitem"; copyName.textContent = "Copy item name";
+  copyName.addEventListener("click", () => { itemActionsMenu.close(true); copyExactName(obj, 0, 0, null); }); itemActionsMenu.element.appendChild(copyName);
   if (linkedRecipeId) {
     const found = currentRecipes.some(recipe => recipe.id === linkedRecipeId);
     if (found) { recipeFilters.exactRecipeId = linkedRecipeId; recipeFilters.query = linkedRecipeId; recipeWorkbench.setQuery(linkedRecipeId); }
@@ -747,11 +749,25 @@ function openUsage(obj, linkedRecipeId = null) {
 }
 
 async function copyExactName(obj, x, y, anchor = null) {
-  try {
-    await navigator.clipboard.writeText(nameOf(obj));
+  const text = nameOf(obj);
+  let copied = false;
+  try { await navigator.clipboard.writeText(text); copied = true; }
+  catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { copied = document.execCommand("copy"); } catch { copied = false; }
+    area.remove();
+  }
+  if (copied) {
     showTip(obj, "Copied exact name", x, y, anchor);
-  } catch {
+    notify(`Copied: ${text}`);
+  } else {
     showTip(obj, "Copy failed", x, y, anchor);
+    notify(`Copy failed — item name: ${text}`);
   }
 }
 
@@ -800,6 +816,10 @@ function attachControls(el, obj) {
   el.addEventListener("contextmenu", (event) => {
     event.preventDefault();
     event.stopPropagation();
+    // Mobile long-press fires contextmenu before the hold timer; that must
+    // not cancel the hold-copy or hijack the gesture into Usage. Only a
+    // real mouse right-click opens Usage here.
+    if (event.pointerType && event.pointerType !== "mouse") return;
     clearHold();
     openUsage(obj);
   });
@@ -846,6 +866,8 @@ function attachControls(el, obj) {
     const t = event.touches[0];
     moveCheck(t.clientX, t.clientY);
   }, { passive: true });
+
+  el.addEventListener("pointercancel", clearHold);
 
   el.addEventListener("touchend", (event) => {
     clearHold();

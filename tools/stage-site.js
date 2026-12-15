@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { SHELL_FILES, BUILD_ID } from "../offline-manifest.js";
 const root = resolve(import.meta.dirname, "..");
 export async function stageSite() {
-  const target = resolve(root, "_site"), files = new Set([...SHELL_FILES, "service-worker.js", "offline-manifest.js", "robots.txt", "sitemap.xml", "sitemap_index.xml", "sitemap.txt", "feedback-status.json", "README.md"]);
+  const target = resolve(root, "_site"), files = new Set([...SHELL_FILES, "service-worker.js", "offline-manifest.js", "robots.txt", "sitemap.xml", "sitemap_index.xml", "sitemap.txt", "feedback-status.json", "README.md", "assets/og-atlas.png"]);
   const manifest = JSON.parse(await readFile(resolve(root, "data/manifest.json"), "utf8"));
   for (const dataset of manifest.datasets.filter(dataset => dataset.available)) { files.add(dataset.dataUrl); files.add(dataset.atlasUrl); }
   const directories = new Set(["licenses", "docs", ...manifest.datasets.filter(dataset => dataset.available).map(dataset => dirname(dataset.dataUrl))]);
@@ -38,6 +38,8 @@ export async function stageSite() {
     } else await copyFile(source, output);
     bytes += stat.size;
   }
+  const lastmod = new Date().toISOString().slice(0, 10);
+  await writeFile(resolve(target, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://milky-way-galaxy.github.io/gtnhnei/</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n</urlset>\n`);
   await writeFile(resolve(target, ".nojekyll"), "");
   console.log(`Staged ${files.size} public assets (${(bytes / 1000000).toFixed(1)} MB). Tests, dependencies and workspace files excluded.`);
   return { target, files: [...files], bytes };

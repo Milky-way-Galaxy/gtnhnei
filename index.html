@@ -20,10 +20,13 @@
   <meta property="og:description" content="Search GregTech: New Horizons recipes, usages, machines, materials, routes, favorites, calculators, and gtnh-flow diagrams in one mobile-friendly GTNH planner.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://milky-way-galaxy.github.io/gtnhnei/">
+  <meta property="og:image" content="https://milky-way-galaxy.github.io/gtnhnei/assets/og-atlas.png">
+  <meta property="og:image:alt" content="GTNH Atlas — GTNH NEI recipe search and calculator">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="GTNH NEI Recipe Search & Calculator | GTNH Atlas">
   <meta name="twitter:description" content="Search GregTech: New Horizons recipes, usages, machines, materials, routes, favorites, calculators, and gtnh-flow diagrams in one mobile-friendly GTNH planner.">
+  <meta name="twitter:image" content="https://milky-way-galaxy.github.io/gtnhnei/assets/og-atlas.png">
 
   <link rel="stylesheet" href="extras.css?v=20261019">
   <link rel="stylesheet" href="calc.css?v=1779006686">
@@ -60,7 +63,8 @@
   "url": "https://milky-way-galaxy.github.io/gtnhnei/",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Web",
-  "description": "Search GTNH recipes/usages, calculate materials, choose routes, save favorites, report missing recipes, and export gtnh-flow diagrams. Mobile friendly."
+  "description": "Search GTNH recipes/usages, calculate materials, choose routes, save favorites, report missing recipes, and export gtnh-flow diagrams. Mobile friendly.",
+  "screenshot": "https://milky-way-galaxy.github.io/gtnhnei/assets/og-atlas.png"
 }
   </script>
 </head>
@@ -70,6 +74,8 @@
   <section id="seoIntro" class="seoIntro" aria-label="GTNH Atlas overview">
     <h1>GTNH Atlas</h1>
     <p>Recipes &amp; production planning <span>for GregTech: New Horizons</span></p>
+    <p>Search GTNH recipes, usages, machines and materials, then plan production with the built-in calculator, route choices, favorites and gtnh-flow exports. The GTNH 2.9.0 dataset has 50,811 items, 1,476 fluids and 221,760 recipes. The GTNH 2.8.0 dataset has 41,091 items, 1,542 fluids and 190,080 recipes.</p>
+    <p>GTNH 2.8.0 is the default dataset. GTNH 2.8.4 has no verified recipe export yet, so Atlas does not silently substitute another version. A small supplemental set adds the 40 NASA Workbench rocket, buggy, cargo rocket and astro miner recipes that upstream exports miss.</p>
   </section>
 
 <div id="bootLoader" class="bootLoader" data-state="fetch">
@@ -87,7 +93,7 @@
       <span class="title">GTNH Atlas</span>
       <button id="navBack" aria-label="Back" disabled>←</button>
       <button id="navForward" aria-label="Forward" disabled>→</button>
-      <input id="search" type="search" aria-label="Search items and fluids" placeholder="Search name, @mod, or exact ID" disabled>
+      <input id="search" type="search" enterkeyhint="search" aria-label="Search items and fluids" placeholder="Search name, @mod, or exact ID" disabled>
       <button id="clear" aria-label="Clear search" disabled>×</button>
     </div>
 

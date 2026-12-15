@@ -21,3 +21,17 @@ for (const [dataset, goodId, recipeId] of [
     expect(errors).toEqual([]);
   });
 }
+
+test("item pages set title, description and canonical; grid restores defaults", async ({ page }) => {
+  await page.goto(`./?item=${encodeURIComponent("i:minecraft:iron_ingot:0")}`);
+  await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
+  await expect(page.locator("#recipeItemName")).toHaveText("Iron Ingot");
+  await expect(page).toHaveTitle(/Iron Ingot GTNH Recipes & Usages/);
+  expect(await page.locator('meta[name="description"]').getAttribute("content")).toContain("Iron Ingot recipes and usages");
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(canonical).toContain("item=");
+  expect(canonical).toContain("iron_ingot");
+  await page.locator("#navBack").click();
+  await expect(page).toHaveTitle(/GTNH NEI Recipe Search & Calculator/);
+  expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://milky-way-galaxy.github.io/gtnhnei/");
+});

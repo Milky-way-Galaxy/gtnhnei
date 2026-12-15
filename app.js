@@ -7,7 +7,7 @@ import {
   RecipeIoType
 } from "./dist/repository.js";
 import { SearchQuery } from "./dist/searchQuery.js";
-import { loadDatasetSelection, loadSupplemental } from "./datasets.js";
+import { loadDatasetSelection, loadSupplemental, atlasTileForIcon } from "./datasets.js";
 import { filterGoods, mountSearchFilters, defaultSearchFilters } from "./search-controls.js";
 import { loadRepository, yieldToBrowser } from "./repository-loader.js";
 import { RecipeCatalog } from "./recipe-data.js";
@@ -257,7 +257,16 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
+const loadedAtlasTiles = new Set();
 function setIcon(el, iconId) {
+  const tile = atlasTileForIcon(window.GTNH_DATASETS?.active, iconId);
+  if (tile) {
+    const url = `${tile.url}?atlas=${tile.sha256}`;
+    if (!loadedAtlasTiles.has(url)) { loadedAtlasTiles.add(url); const preload = new Image(); preload.src = url; }
+    el.style.backgroundImage = `url("${url}")`;
+    el.style.backgroundPosition = `${-tile.x}px ${-tile.y}px`;
+    return;
+  }
   const ix = iconId % 256;
   const iy = Math.floor(iconId / 256);
   el.style.backgroundPosition = `${ix * -32}px ${iy * -32}px`;

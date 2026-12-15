@@ -21,7 +21,304 @@
       "recipes": 190080,
       "source": "https://github.com/ShadowTheAge/gtnh-data/tree/6d35153688de5ae8e02807b942099618de1d9276",
       "sourceRevision": "6d35153688de5ae8e02807b942099618de1d9276",
-      "verification": "Both Git blob IDs match upstream 2.8.0-v5 exactly; verified 2026-10-19."
+      "verification": "Both Git blob IDs match upstream 2.8.0-v5 exactly; verified 2026-10-19.",
+      "atlasTiles": {
+        "tileSize": 1024,
+        "cols": 8,
+        "rows": 6,
+        "atlasWidth": 8192,
+        "atlasHeight": 5344,
+        "tiles": [
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-0.webp",
+            "sha256": "7e6f0df94f41d725b8a02045693f3bd17981bf5f9d9fa2487f40be82d4768798",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-1.webp",
+            "sha256": "aec737b9bf75bcac2399b925f31829a10a078c56264bb9b7428973da76d54bda",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-2.webp",
+            "sha256": "cb4762bd35161af4da37c8c8afc6a64f17fb442e9d45988eb43bc6de92684aff",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-3.webp",
+            "sha256": "27f9f9313db5985a465b85c723677e2d452540bdb4616fdc37c57cf5164f439f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-4.webp",
+            "sha256": "c225b9648a322514b3cd0a22b1589283476b7561da247ff8a0ea75c2aac0964b",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-5.webp",
+            "sha256": "dfa587cf9bb469b633de2c1e33e51ff876b214eece1907637b4b64a71da0121c",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-6.webp",
+            "sha256": "25d71198967116ab97a540da85c3ade6ead00752c4efe0b54d07330914956e3a",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-0-7.webp",
+            "sha256": "7e658b82e681b6245a776229c98d1577ef1feb26aa0c86b5b5942d7861cf102d",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-0.webp",
+            "sha256": "8a3a39fb02b3c29c07e2314c81283b228a646a504deb5bee0cd7d8fb082acf2c",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-1.webp",
+            "sha256": "1ac35919c6df7f2c6958e3beea59e8dc454afb83cce491a6c150432efeef7634",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-2.webp",
+            "sha256": "f7f55e4fedc7ecf613ed96de7b367e0a54729d208229ad6cfa6cb2e7b231215f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-3.webp",
+            "sha256": "556e6b981d0fcce1daa3f9f8f9c4ec22ff6fc69ee0e8248add6cebefa0c4eaf5",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-4.webp",
+            "sha256": "94bd157704dc5819d8d3bed1ebee6e1a3c158d844d14b7fc28af28f12b8a3c6a",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-5.webp",
+            "sha256": "4f5b4f859d0c9b7ba63adafb9ae656fd64d1ea5a058062e4c447859e66f6735c",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-6.webp",
+            "sha256": "269a33b3d1d271afe8d06d0def363383def29bf182da0db7a5af70c32fab4c5a",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-1-7.webp",
+            "sha256": "385d2578aa7ba33b030d7bfb23a5ed3469d68eb16b87d795482fc97647688446",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-0.webp",
+            "sha256": "db877bd39d8d8b23dc8c3481d57be568e231b6e7b61d22da8254fd332635981f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-1.webp",
+            "sha256": "b20b6e3f4422da5c3d1215989be4b8855fa93b37335f88c2453c244782772f38",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-2.webp",
+            "sha256": "e670f2a523e9ddf89282d290162661933dfa2f4a15ca54985f17e9cabb4e5c72",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-3.webp",
+            "sha256": "bcb9822ed8bffe6574b83cfc803df7de7bd9b993f07305e139415ad7f8f1283b",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-4.webp",
+            "sha256": "906583e60a1ae2438cb4983c3742a115f6ca48a3fa49f3fc62010c0b323a166a",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-5.webp",
+            "sha256": "2c8c3a15f229096873f51d5e6630b0b5a78f6f51b46fb0b84e1a450931ddabd5",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-6.webp",
+            "sha256": "4a03548bff99225a87d50ee43d156adeda3c130e542e0e1ed50e7fa92f0c39c4",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-2-7.webp",
+            "sha256": "a55fa71a8456905c55b72c0701ab015a3885b0cf64a23a88112161e8495c905f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-0.webp",
+            "sha256": "013a905e4d29c7a71e144059ef1f981b9a438844d009bd1f0ba75eed221e9845",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-1.webp",
+            "sha256": "3f1da9f12c1872d59b18c5967b28415bc172fbe0689bd30035389c73b9781543",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-2.webp",
+            "sha256": "f7d6abb658058fdf360d607b7be7f97309298f57aa6e4de592576fb661ee2481",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-3.webp",
+            "sha256": "96689979754e50f249fd31ec86fc457826992baf16eb1d00bae10d0ef739fc4e",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-4.webp",
+            "sha256": "d83b6be29c169155a5de4f964375cfcae88f8f3d3c68b833323a6e9a1db0175a",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-5.webp",
+            "sha256": "c2aaacab8315e7371fb293a91f5ed485dcff1c3c03664de2b1757101302bc5d2",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-6.webp",
+            "sha256": "0b85a2ca332f0cc01ac01e951709ddef669604196c938a03a24beb60110a1042",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-3-7.webp",
+            "sha256": "d7f284812719e00208dc42f4af7b396fd0bc28ebc7c758bd98df8af509ed6a6b",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-0.webp",
+            "sha256": "49966fafbcde3aff360d3eab9b68e6e9aa8015e64107736a601977ee6144a67b",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-1.webp",
+            "sha256": "42ed4d2ddddb7b44a98e53b6ea1ee939c0396da1c4168875006b15aaa2e9e719",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-2.webp",
+            "sha256": "ba52da12442d6ffe400b882c3e93be59d1f94cd99a810f96925037c530e81535",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-3.webp",
+            "sha256": "a0276112375e610f606feb12dfa756477e7bf4e749603b75119a2d32d87bd60f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-4.webp",
+            "sha256": "cba97b8ab79c82db4729becdcd3b80abc64bc29f7ea56ccbafcb129f89884e30",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-5.webp",
+            "sha256": "f92deba6d80473486512bf7a446cc49c2dfa2d4b1503917dd5f09da9e6fd9c2b",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-6.webp",
+            "sha256": "691f96811ec7523146b797be23fa51fad1cc554d869a722ce5e0dd1cc5877f3a",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-4-7.webp",
+            "sha256": "25982b82edf97a2c1bd20e1d28413d0cd744904de9248e2ed3772537c7d03cbd",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-0.webp",
+            "sha256": "780cbcf33783a23897902a31284cd066f42b68ef339cb162feccbb533384e086",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-1.webp",
+            "sha256": "743d8149b5e43ce0cf3877437cf1256106cb6ea4dd5a6e5a1e29554bc3dc0a55",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-2.webp",
+            "sha256": "1b51d974add3c407f2425654db3793f386d71f98b6ea19f7ca19b45126b01272",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-3.webp",
+            "sha256": "896bc69dcdf3fef2fe00a37f694a3624c02bd7d6ff1d80a6058539ed75ce815c",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-4.webp",
+            "sha256": "839d74563f48c53f00b0839bd399f2ad5c1c2ffe194996127e5890182675ee2f",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-5.webp",
+            "sha256": "44f56a7a334b11299e9f8a49c71518511c1411fde4bd932a809867b563eea64f",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-6.webp",
+            "sha256": "19a73e6d8153e549f6732b752f3537e4f111f3acaecbdb6935399d304c88ece2",
+            "width": 1024,
+            "height": 224
+          },
+          {
+            "url": "data/tiles/gtnh-2.8.0/tile-5-7.webp",
+            "sha256": "4275bee9f354fbc3f484982deb0dee52986b5027a13c8caa18244d1abf0ebef2",
+            "width": 1024,
+            "height": 224
+          }
+        ]
+      }
     },
     {
       "id": "gtnh-2.8.4",
@@ -57,7 +354,352 @@
       "fluids": 1476,
       "recipes": 221760,
       "sourceRevision": "d200440ea31d0357068a294d7312acf1146de909",
-      "verification": "Database and matching atlas Git blob IDs match pinned upstream 2.9.0-v7 exactly; format-7 fields checked against pinned upstream parser, 2026-10-20."
+      "verification": "Database and matching atlas Git blob IDs match pinned upstream 2.9.0-v7 exactly; format-7 fields checked against pinned upstream parser, 2026-10-20.",
+      "atlasTiles": {
+        "tileSize": 1024,
+        "cols": 8,
+        "rows": 7,
+        "atlasWidth": 8192,
+        "atlasHeight": 6560,
+        "tiles": [
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-0.webp",
+            "sha256": "c9242fe62870ff23fb6bb9fd9dfd0c66a1272ab8886f3800caf71a379a23b076",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-1.webp",
+            "sha256": "e9757e113d9ac9f558c29b2d42110a912d53a0f904afa468ee32d81fae7d22e5",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-2.webp",
+            "sha256": "58308a30c3dcfbae918bc080fcc1d9afda9e8a99da9c91e61dec71ff43383401",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-3.webp",
+            "sha256": "1398075bfa467001d1dd36e89b5fd504d5ee881439eb61e00b5a23f11bf79259",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-4.webp",
+            "sha256": "50a11e8a542d8cd4276b56fb49d13a1faae66813a1e2e47d7213d43db039cfcb",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-5.webp",
+            "sha256": "8be118b7cd441d610f96ce3779a13119189342f52fa85c3b0b1601d4263e42c1",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-6.webp",
+            "sha256": "bcfa675fd275331a424d6c9061103575527c8a7b412909ceaf6a0e949e93a2dc",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-0-7.webp",
+            "sha256": "7d6d9a772a9cb83519ce22245c7a26e91fd7ef74c0dcee3523f1f1724addf5d4",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-0.webp",
+            "sha256": "1b42940a5b0b76223f393c4e2c55cdd4bc879a235c199c4e8162e14758031699",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-1.webp",
+            "sha256": "068ce54a90bacdc70885808cd613c9d9a4347dade761781b7bab6406889db079",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-2.webp",
+            "sha256": "dec52c2d88798f420e62789094da5889d8b357894f98897a8f21239dc1a9bf56",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-3.webp",
+            "sha256": "782a030e22cdd5fde97439466d3cba9713c00a339a310222b269b4fe2897431f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-4.webp",
+            "sha256": "03f90a0f66b28264054f4de435132e7d44e7d48da61939415d381cbfb620a987",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-5.webp",
+            "sha256": "a9921ee546200adc7bd0295ba4a6367d545f6b4f09dd6bc469c2a635aa548977",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-6.webp",
+            "sha256": "306290640ea1a6261360075d5a1b7fccb10af47d936d0d66e59cbfec3d04617c",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-1-7.webp",
+            "sha256": "ed1c13813887b710ae37002821ea256987bd53fdaee8425f66d749251cae8c07",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-0.webp",
+            "sha256": "2ff8fc7364861f7f384545ff6faaf851fcbbcd8fb6717209a9f34b9309c9571c",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-1.webp",
+            "sha256": "051978a03f519a4ac281f8273aa00b10c4249139068f61f525a0b7b62f137491",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-2.webp",
+            "sha256": "f8daa5b8d34ac9554ec8c7d3b9406bca87a3e50954a5037ab1f08bfbf5e96f05",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-3.webp",
+            "sha256": "76a13a83e5c10b04ccc0736680396c20f4a3de8d55a2187fc6378c0c01e7e00c",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-4.webp",
+            "sha256": "33d453bea6a92efa20766193bda91e1c45098c8fdcb28a242b3cf9f96a4420ec",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-5.webp",
+            "sha256": "2ccb0c8d5bcdb14be67750a90ffd7e160158c1e4dcc5b51dabae9398947517a4",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-6.webp",
+            "sha256": "755506861c20b763b237d46c142654be13569cdd95c66e39395ef6957bc366b8",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-2-7.webp",
+            "sha256": "c2b51a103cbd615047f38cbba22ffe5fa236c3b009af3a1099af2099802293cc",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-0.webp",
+            "sha256": "fbbdf5c3da3c7979ff0fb612b70558e98933c1bb4b9e9150ced00bcee5be803d",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-1.webp",
+            "sha256": "f3727dddf464ee96c228487ef455b8a86c0d2745c7a4a748014b2344df5065f7",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-2.webp",
+            "sha256": "a13cf2365f0e6b731db264ea2dffa02ac18bae64486cb16cbfb4a1256778c57f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-3.webp",
+            "sha256": "4ef4792f56118ef0876cb549a15e43ef785e23b9df14b60e5f66ef203640763e",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-4.webp",
+            "sha256": "7041205696145edde5fcac624217da13e262e56afbb92a626d8dd9c9e52d1509",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-5.webp",
+            "sha256": "347017e45056722d1502651284c9b79debfa3ea739ce1a041c695d919af1f7df",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-6.webp",
+            "sha256": "46f515aa1005cfdf52ff35a4358818beece265d148e0f7ad7ac2b08a4f324aef",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-3-7.webp",
+            "sha256": "af51dd3e01c886e821379b564a767fc440ebbe0172f2aaa9bd0c474342eb3f2f",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-0.webp",
+            "sha256": "6d85b86be489951769a8e02b6a7e3f4ce15dad542cf96c0fc58c15122d4be637",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-1.webp",
+            "sha256": "44fbe4d203fc165dcf725bb166c23d89c0664c6720d5a237dbd3f8e7caa695ce",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-2.webp",
+            "sha256": "3c8648d562f864928144ed1c667c03ddae99579a70b2648f8da6a3d5127b8c97",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-3.webp",
+            "sha256": "a34e6d738d5802f83fc3958a8ded9a19c21a574a8bae30a183ed0352ee0a6b2d",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-4.webp",
+            "sha256": "f5b346b7eb8b3608e72656e25d624e7ba53ad50ca0cd75546d8eba36ad41ede7",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-5.webp",
+            "sha256": "251d70a7c61a5730007deaf263c8f933ae43f828a2f8c371e5f7d8e66da30b05",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-6.webp",
+            "sha256": "cc2dc329f2e2c5edf9a1296309ca01660c7589fd8e9e15ee4fc75d004b9f8127",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-4-7.webp",
+            "sha256": "9b7ab362091e6327eb5ce203219f09d2d2132f20068c8c234c3352e9698465cb",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-0.webp",
+            "sha256": "8bf6fc94e08c65c1e492c0a7bd88ee1856bfb9af01dd82f919934469f58759e9",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-1.webp",
+            "sha256": "c54651afedddfc9646e56f363c1ed7c19efb8f9061ae38e7d0e29e64f1b08499",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-2.webp",
+            "sha256": "1888cffbc0db88653fcc05b8651366e15a59e161597d8ae060d4e7a69ccef788",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-3.webp",
+            "sha256": "59530379f516b533fea34eee9564872cf1e2a2ac01c2f0ace5340a377ef0ac10",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-4.webp",
+            "sha256": "339f47ce7eb91ab496841b40687acabc13104873fa81d63718a587450127a317",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-5.webp",
+            "sha256": "78b63c563fb03439e8f5e2c9b7741c727db1999cf06050caeb619340de552cd4",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-6.webp",
+            "sha256": "06cc0ace51b48fb5b33e3b89bb5e48aa2875c55046e8be0d68872d384361ce58",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-5-7.webp",
+            "sha256": "b9eb70f97a2b1ad99aa10ecc7ec7d07e1fd6a2fba715e6b3f977138d8960d187",
+            "width": 1024,
+            "height": 1024
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-0.webp",
+            "sha256": "f89c48b2c6a552bca7d86d04bb49762f575ebea577aab9f22f42300672cf1a2f",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-1.webp",
+            "sha256": "045b0510ab105319316c86d723a895049f450cd1af98748aabd370a385b27961",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-2.webp",
+            "sha256": "484248b35c08d0124748d202a80ccff7fdbb02cdc01e07309f7bb66852275105",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-3.webp",
+            "sha256": "53451c1f0702a517e853135decbdaba4de9b17c34230ee00eb2baf31ab1187e3",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-4.webp",
+            "sha256": "db52513176c39f6c8b453a4e9848972ea4b0f1c489be30fd6e67f1cef132137d",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-5.webp",
+            "sha256": "bfbf026cf23b9f460b3c003b090ccac7c5f94af15f5f6cdf0a6da329d563c160",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-6.webp",
+            "sha256": "b442ef3aeed9db4baefa32f80b7e3f91538d6b33673bf3a8f9a23f28e9ec87d0",
+            "width": 1024,
+            "height": 416
+          },
+          {
+            "url": "data/tiles/gtnh-2.9.0/tile-6-7.webp",
+            "sha256": "18111411e243cc38eb6cf066c134d70f8e4d9a22b21ca77b02b18172b19e30e0",
+            "width": 1024,
+            "height": 416
+          }
+        ]
+      }
     }
   ]
 }

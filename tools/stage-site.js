@@ -6,7 +6,7 @@ const root = resolve(import.meta.dirname, "..");
 export async function stageSite() {
   const target = resolve(root, "_site"), files = new Set([...SHELL_FILES, "service-worker.js", "offline-manifest.js", "robots.txt", "sitemap.xml", "sitemap_index.xml", "sitemap.txt", "feedback-status.json", "README.md", "assets/og-atlas.png"]);
   const manifest = JSON.parse(await readFile(resolve(root, "data/manifest.json"), "utf8"));
-  for (const dataset of manifest.datasets.filter(dataset => dataset.available)) { files.add(dataset.dataUrl); files.add(dataset.atlasUrl); }
+  for (const dataset of manifest.datasets.filter(dataset => dataset.available)) { files.add(dataset.dataUrl); files.add(dataset.atlasUrl); for (const tile of dataset.atlasTiles?.tiles || []) files.add(tile.url); }
   const directories = new Set(["licenses", "docs", ...manifest.datasets.filter(dataset => dataset.available).map(dataset => dirname(dataset.dataUrl))]);
   for (const dir of directories) for (const file of await readdir(resolve(root, dir))) if (/\.(txt|md)$/.test(file)) files.add(`${dir}/${file}`);
   await rm(target, { recursive: true, force: true }); await mkdir(target, { recursive: true });

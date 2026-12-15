@@ -1,9 +1,10 @@
 import { BUILD_ID, SHELL_FILES, ATLASES } from "./offline-manifest.js";
-import { ICON_CACHE, SHELL_PREFIX, iconCacheKey } from "./offline-paths.js";
+import { ICON_CACHE, SHELL_PREFIX, iconCacheKey, atlasTileCacheKey } from "./offline-paths.js";
 const root = new URL("./", self.location.href);
 const shellName = SHELL_PREFIX + BUILD_ID;
 const shellURLs = new Set(SHELL_FILES.map(path => new URL(path, root).href));
 const icons = new Map(ATLASES.map(dataset => [new URL(dataset.atlasUrl, root).pathname, iconCacheKey(dataset, root)]));
+for (const dataset of ATLASES) for (const tile of dataset.atlasTiles?.tiles || []) icons.set(new URL(tile.url, root).pathname, atlasTileCacheKey(tile, root));
 
 self.addEventListener("install", event => {
   // An incomplete shell never activates. The previous application remains usable

@@ -10,7 +10,12 @@ export function validateManifest(manifest) {
     if (dataset.available && (!SUPPORTED_DATA_VERSIONS.includes(dataset.format) || !/^[a-f0-9]{64}$/.test(dataset.sha256 || "") || !/^[a-f0-9]{64}$/.test(dataset.uncompressedSha256 || "") ||
       !dataset.packVersion || !/^[a-f0-9]{40}$/.test(dataset.sourceRevision || "") || !dataset.source || !dataset.dataUrl || !dataset.atlasUrl)) throw new Error(`Dataset ${dataset.id} lacks verified provenance, supported format, or checksums.`);
     if (dataset.available && dataset.supplementalUrl && (!/^[a-f0-9]{64}$/.test(dataset.supplementalSha256 || "") || !Number.isInteger(dataset.supplementalRecipes) || dataset.supplementalRecipes < 1)) throw new Error(`Dataset ${dataset.id} lacks verified supplemental provenance.`);
-    if (dataset.available && [dataset.dataUrl, dataset.atlasUrl, dataset.supplementalUrl].filter(Boolean).some(path => /^(?:\/|[a-z]+:)|\.\./i.test(path))) throw new Error("Datasets must use local relative asset paths.");
+    if (dataset.available && dataset.atlasTiles) {
+      const tiles = dataset.atlasTiles, expected = Number.isInteger(tiles.cols) && Number.isInteger(tiles.rows) ? tiles.cols * tiles.rows : -1;
+      if (!Number.isInteger(tiles.tileSize) || tiles.tileSize < 32 || tiles.tileSize % 32 !== 0 || expected < 1 || !Array.isArray(tiles.tiles) || tiles.tiles.length !== expected ||
+        tiles.tiles.some(tile => !tile?.url || !/^[a-f0-9]{64}$/.test(tile.sha256 || "") || !Number.isInteger(tile.width) || !Number.isInteger(tile.height) || tile.width < 1 || tile.height < 1 || tile.width > tiles.tileSize || tile.height > tiles.tileSize)) throw new Error(`Dataset ${dataset.id} lacks verified atlas tile provenance.`);
+    }
+    if (dataset.available && [dataset.dataUrl, dataset.atlasUrl, dataset.supplementalUrl, ...(Array.isArray(dataset.atlasTiles?.tiles) ? dataset.atlasTiles.tiles.map(tile => tile?.url) : [])].filter(Boolean).some(path => /^(?:\/|[a-z]+:)|\.\./i.test(path))) throw new Error("Datasets must use local relative asset paths.");
   }
   if (!manifest.datasets.some(dataset => dataset.id === manifest.default && dataset.available)) throw new Error("The default recipe dataset is unavailable.");
   return manifest;
@@ -38,6 +43,17 @@ export async function loadDatasetSelection() {
   document.documentElement.style.setProperty("--atlas-image", `url("${dataset.atlasUrl}?sha=${dataset.atlasSha256}")`);
   window.dispatchEvent(new Event("gtnh-dataset-selected"));
   return dataset;
+}
+export function atlasTileForIcon(dataset, iconId) {
+  const tiles = dataset?.atlasTiles;
+  if (!tiles || !Number.isInteger(iconId) || iconId < 0) return null;
+  const iconsPerTile = tiles.tileSize / 32;
+  const gridCols = (tiles.atlasWidth || 8192) / 32;
+  const ix = iconId % gridCols, iy = Math.floor(iconId / gridCols);
+  const tileCol = Math.floor(ix / iconsPerTile), tileRow = Math.floor(iy / iconsPerTile);
+  const tile = tiles.tiles[tileRow * tiles.cols + tileCol];
+  if (!tile) return null;
+  return { url: tile.url, sha256: tile.sha256, x: (ix % iconsPerTile) * 32, y: (iy % iconsPerTile) * 32 };
 }
 export async function loadSupplemental(dataset, { signal } = {}) {
   if (!dataset.supplementalUrl) return null;

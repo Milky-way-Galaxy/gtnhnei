@@ -5,6 +5,7 @@ stable_versions/
 backups/
 stable_versions/
 *.backup_*
+*.bak*
 
 # local junk
 backups/

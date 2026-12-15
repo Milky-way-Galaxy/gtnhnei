@@ -34,6 +34,20 @@ window.GTNH_MODULE_URL = path => {
   return url.href;
 };
 
+const defaultPageTitle = document.title;
+const defaultMetaDescription = document.querySelector('meta[name="description"]')?.content || "";
+const defaultCanonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+function setPageMeta(title, description, canonical) {
+  document.title = title;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.content = description;
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.content = title;
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if (ogDescription) ogDescription.content = description;
+  const link = document.querySelector('link[rel="canonical"]');
+  if (canonical && link) link.href = canonical;
+}
 const search = document.getElementById("search");
 const clear = document.getElementById("clear");
 const navBack = document.getElementById("navBack");
@@ -243,13 +257,6 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
-function norm(s) {
-  return String(s ?? "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
-
 function setIcon(el, iconId) {
   const ix = iconId % 256;
   const iy = Math.floor(iconId / 256);
@@ -437,6 +444,7 @@ function renderSearchGrid(push = true) {
   if (push) pushView({ type: "grid" });
   currentView = { type: "grid" };
   document.querySelector(".app").dataset.view = "grid";
+  setPageMeta(defaultPageTitle, defaultMetaDescription, defaultCanonical);
   itemActionsMenu?.close();
 
   grid.style.display = "grid";
@@ -550,6 +558,8 @@ function renderRecipes(obj, mode, push = true, linkedRecipeId = null) {
   const icon = document.createElement("span"); icon.className = "icon"; icon.setAttribute("aria-hidden", "true"); setIcon(icon, obj.iconId);
   const name = document.createElement("h2"); name.id = "recipeItemName"; name.textContent = nameOf(obj);
   heading.append(icon, name); breadcrumb.appendChild(heading);
+  const pageItemName = nameOf(obj);
+  setPageMeta(`${pageItemName} GTNH Recipes & Usages – GTNH Atlas`, `${pageItemName} recipes and usages in GTNH ${window.GTNH_CATALOG?.dataset?.packVersion || ""}: ${currentRecipes.length} recipes with machines, materials and production planning in GTNH Atlas.`, recipePermalink(location.href, { datasetId: window.GTNH_CATALOG.dataset.id, goodId: obj.id, mode }));
   const actions = document.createElement("div"); actions.className = "recipeItemActions";
   const modes = document.createElement("div"); modes.className = "recipeViewModes"; modes.setAttribute("role", "group"); modes.setAttribute("aria-label", "Recipe view");
   for (const [view, label] of [["Production", "Recipes"], ["Usage", "Uses"]]) {
@@ -592,316 +602,6 @@ function renderRecipes(obj, mode, push = true, linkedRecipeId = null) {
 
 function recipeMachineName(recipe) {
   return recipe.recipeType?.name ?? "Unknown Machine";
-}
-
-function machineRecipeText(recipe) {
-  if (!recipe) return "";
-
-  const parts = [];
-
-  function walk(x, depth = 0) {
-    if (!x || depth > 2) return;
-
-    if (typeof x === "string") {
-      parts.push(x);
-      return;
-    }
-
-    if (typeof x === "number" || typeof x === "boolean") {
-      return;
-    }
-
-    if (Array.isArray(x)) {
-      for (const v of x.slice(0, 8)) walk(v, depth + 1);
-      return;
-    }
-
-    if (typeof x === "object") {
-      for (const v of Object.values(x).slice(0, 20)) {
-        walk(v, depth + 1);
-      }
-    }
-  }
-
-  walk(recipe.recipeType);
-  walk(recipe.id);
-
-  return parts.join(" ");
-}
-
-function machineModPrefs(machineName, recipe = null) {
-  const text = norm(`${machineName} ${machineRecipeText(recipe)}`);
-  const prefs = [];
-
-  if (text.includes("forestry")) prefs.push("forestry");
-  if (text.includes("gregtech") || text.includes("gt ")) prefs.push("gregtech");
-  if (text.includes("minecraft")) prefs.push("minecraft");
-  if (text.includes("thaumcraft")) prefs.push("thaumcraft");
-  if (text.includes("ender io") || text.includes("enderio")) prefs.push("enderio");
-  if (text.includes("applied energistics") || text.includes("ae2")) prefs.push("appliedenergistics2");
-
-  return prefs;
-}
-
-function machineCandidates(machineName, recipe = null) {
-  const raw = String(machineName ?? "");
-  const target = norm(raw);
-  const text = norm(`${raw} ${machineRecipeText(recipe)}`);
-
-  const names = new Set();
-
-  function add(x) {
-    const n = norm(x);
-    if (n) names.add(n);
-  }
-
-  add(raw);
-  add(raw.replace(/^multiblock\s+/i, ""));
-  add(raw.replace(/^large\s+/i, ""));
-  add(raw.replace(/\s+recipe$/i, ""));
-  add(raw + " Machine");
-
-  /*
-    Manual aliases.
-    These are intentionally conservative.
-    Add exact/common machine names here instead of letting the code guess random outputs.
-  */
-  const aliases = [
-    ["assembly line", [
-      "assembly line",
-      "advanced assembly line",
-      "assembly line machine"
-    ]],
-
-    ["assembler", [
-      "assembler",
-      "assembling machine",
-      "basic assembling machine",
-      "lv assembling machine",
-      "mv assembling machine",
-      "hv assembling machine",
-      "ev assembling machine"
-    ]],
-
-    ["circuit assembler", [
-      "circuit assembler",
-      "basic circuit assembler",
-      "lv circuit assembler",
-      "mv circuit assembler",
-      "hv circuit assembler"
-    ]],
-
-    ["mixer", [
-      "mixer",
-      "basic mixer",
-      "lv mixer",
-      "mv mixer",
-      "hv mixer"
-    ]],
-
-    ["multiblock mixer", [
-      "mixer",
-      "large mixer"
-    ]],
-
-    ["fluid canner", [
-      "fluid canner",
-      "basic fluid canner",
-      "lv fluid canner",
-      "mv fluid canner"
-    ]],
-
-    ["chemical reactor", [
-      "chemical reactor",
-      "basic chemical reactor",
-      "lv chemical reactor",
-      "mv chemical reactor"
-    ]],
-
-    ["large chemical reactor", [
-      "large chemical reactor",
-      "chemical reactor"
-    ]],
-
-    ["distillery", [
-      "distillery",
-      "basic distillery",
-      "lv distillery",
-      "mv distillery"
-    ]],
-
-    ["distillation tower", [
-      "distillation tower",
-      "distillery"
-    ]],
-
-    ["centrifuge", [
-      "centrifuge",
-      "basic centrifuge",
-      "lv centrifuge",
-      "mv centrifuge"
-    ]],
-
-    ["electrolyzer", [
-      "electrolyzer",
-      "basic electrolyzer",
-      "lv electrolyzer",
-      "mv electrolyzer"
-    ]],
-
-    ["arc furnace", [
-      "arc furnace",
-      "electric arc furnace"
-    ]],
-
-    ["electric furnace", [
-      "electric furnace",
-      "furnace"
-    ]],
-
-    ["alloy smelter", [
-      "alloy smelter"
-    ]],
-
-    /*
-      Forestry.
-      There is no normal 'Forestry Assembler' name in many packs.
-      Forestry recipes usually use these machine blocks instead.
-    */
-    ["forestry assembler", [
-      "carpenter",
-      "thermionic fabricator",
-      "worktable",
-      "forestry worktable"
-    ]],
-
-    ["carpenter", [
-      "carpenter"
-    ]],
-
-    ["thermionic fabricator", [
-      "thermionic fabricator"
-    ]],
-
-    ["squeezer", [
-      "squeezer"
-    ]],
-
-    ["fermenter", [
-      "fermenter"
-    ]],
-
-    ["forestry centrifuge", [
-      "centrifuge"
-    ]],
-
-    ["moistener", [
-      "moistener"
-    ]],
-
-    ["still", [
-      "still"
-    ]]
-  ];
-
-  for (const [key, vals] of aliases) {
-    if (target.includes(key) || text.includes(key)) {
-      for (const v of vals) add(v);
-    }
-  }
-
-  // Generic useful fallbacks.
-  if (target.includes("assembly line")) add("assembly line");
-  else if (target.includes("assembler")) add("assembling machine");
-
-  if (target.includes("mixer")) add("mixer");
-  if (target.includes("canner")) add("fluid canner");
-  if (target.includes("reactor")) add("chemical reactor");
-  if (target.includes("distillery")) add("distillery");
-  if (target.includes("centrifuge")) add("centrifuge");
-  if (target.includes("electrolyzer")) add("electrolyzer");
-  if (target.includes("compressor")) add("compressor");
-  if (target.includes("macerator")) add("macerator");
-  if (target.includes("extruder")) add("extruder");
-  if (target.includes("furnace")) add("electric furnace");
-
-  return [...names];
-}
-
-function machineItemScore(item, candidates, modPrefs) {
-  const n = norm(item.name);
-  const mod = norm(item.mod ?? "");
-  let score = -999999;
-
-  for (const c of candidates) {
-    if (!c || c.length < 3) continue;
-
-    let s = -999999;
-
-    if (n === c) {
-      s = 10000;
-    } else if (n.endsWith(c)) {
-      s = 8000;
-    } else if (n.includes(c)) {
-      s = 5500;
-    } else if (c.includes(n) && n.length >= 6) {
-      s = 3000;
-    }
-
-    if (s < 0) continue;
-
-    // Prefer expected mod.
-    for (const pref of modPrefs) {
-      if (mod.includes(pref)) s += 1800;
-    }
-
-    // Prefer machine-ish names.
-    if (
-      n.includes("machine") ||
-      n.includes("assembler") ||
-      n.includes("assembling") ||
-      n.includes("assembly line") ||
-      n.includes("mixer") ||
-      n.includes("canner") ||
-      n.includes("reactor") ||
-      n.includes("distillery") ||
-      n.includes("centrifuge") ||
-      n.includes("electrolyzer") ||
-      n.includes("compressor") ||
-      n.includes("macerator") ||
-      n.includes("extruder") ||
-      n.includes("furnace") ||
-      n.includes("fabricator") ||
-      n.includes("carpenter") ||
-      n.includes("squeezer") ||
-      n.includes("fermenter") ||
-      n.includes("moistener") ||
-      n.includes("still")
-    ) {
-      s += 900;
-    }
-
-    // Penalize obvious non-machine stuff.
-    if (
-      n.includes("dust") ||
-      n.includes("ingot") ||
-      n.includes("plate") ||
-      n.includes("cell") ||
-      n.includes("fluid") ||
-      n.includes("bucket") ||
-      n.includes("cover") ||
-      n.includes("circuit") ||
-      n.includes("wire") ||
-      n.includes("cable") ||
-      n.includes("pipe")
-    ) {
-      s -= 2500;
-    }
-
-    score = Math.max(score, s);
-  }
-
-  return score;
 }
 
 function findMachineIcon(machineName, recipe = null) {

@@ -82,6 +82,7 @@
 .plannerStockRow button { min-height: 44px; }
 .plannerFactoryTarget { padding: 10px 0; margin: 6px 0; border-bottom: 1px solid var(--line); }
 .plannerDiagram { overflow: auto; max-width: 100%; max-height: 65vh; border: 1px solid var(--line); background: var(--bg); }
+.plannerDiagram svg { width: 100%; height: auto; }
 .plannerImport { padding: 8px; border: 1px solid var(--line); border-radius: 4px; }
 #gtnhCalcOverlay #calcCodeOut { min-height: 280px; width: 100%; background: var(--bg); color: var(--text); padding: 12px; font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
 #gtnhCalcOverlay[data-calculator-mode=basic] [data-factory-only] { display: none; }

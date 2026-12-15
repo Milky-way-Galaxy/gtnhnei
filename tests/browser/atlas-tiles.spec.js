@@ -30,8 +30,8 @@ test("icons render from lazy atlas tiles with in-tile offsets, never the full sp
   });
   expect(info.bg).toContain("tile-1-");
   const ix = info.iconId % 256, iy = Math.floor(info.iconId / 256);
-  expect(info.x).toBe(-((ix % 32) * 32));
-  expect(info.y).toBe(-((iy % 32) * 32));
+  expect(info.x).toBe(-((ix % 32) * 32) + 0);
+  expect(info.y).toBe(-((iy % 32) * 32) + 0);
   expect(info.width).toBe(1024);
   expect(info.height).toBe(1024);
   expect(atlasRequests).toEqual([]);

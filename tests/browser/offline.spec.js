@@ -53,8 +53,9 @@ test("removing downloads retains plans and favorites and a wrong icon hash is re
     const dataset = window.GTNH_DATASETS.active;
     localStorage.setItem("gtnh_atlas_planner_v1_gtnh-2.8.0", "keep-plan");
     let error;
-    try { await saveOffline({ ...dataset, atlasSha256: "0".repeat(64) }); } catch (failure) { error = failure.message; }
-    const wrong = await offlineStatus({ ...dataset, atlasSha256: "0".repeat(64) });
+    const wrongDataset = { ...dataset, atlasTiles: { ...dataset.atlasTiles, tiles: dataset.atlasTiles.tiles.map((tile, index) => index === 0 ? { ...tile, sha256: "0".repeat(64) } : tile) } };
+    try { await saveOffline(wrongDataset); } catch (failure) { error = failure.message; }
+    const wrong = await offlineStatus(wrongDataset);
     await removeOfflineDataset(dataset);
     return { error, wrongIcons: wrong.icons, recipes: (await offlineStatus(dataset)).recipes, plan: localStorage.getItem("gtnh_atlas_planner_v1_gtnh-2.8.0") };
   });

@@ -26,5 +26,9 @@ const manifest = JSON.parse(await readFile(resolve(root, "data/manifest.json"), 
 for (const dataset of manifest.datasets.filter(value=>value.available)) {
   await access(resolve(root, dataset.dataUrl));
   await access(resolve(root, dataset.atlasUrl));
+  if (dataset.supplementalUrl) {
+    await access(resolve(root, dataset.supplementalUrl));
+    JSON.parse(await readFile(resolve(root, dataset.supplementalUrl), "utf8"));
+  }
 }
 console.log(`Static site valid: ${files.length} local assets, ${checked.size} JavaScript modules/scripts. No bundling needed for GitHub Pages.`);

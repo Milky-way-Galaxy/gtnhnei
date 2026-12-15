@@ -7,7 +7,7 @@ import {
   RecipeIoType
 } from "./dist/repository.js";
 import { SearchQuery } from "./dist/searchQuery.js";
-import { loadDatasetSelection } from "./datasets.js";
+import { loadDatasetSelection, loadSupplemental } from "./datasets.js";
 import { filterGoods, mountSearchFilters, defaultSearchFilters } from "./search-controls.js";
 import { loadRepository, yieldToBrowser } from "./repository-loader.js";
 import { RecipeCatalog } from "./recipe-data.js";
@@ -385,7 +385,10 @@ async function load() {
       if (fluid) allGoods.push(fluid);
     }
     setLoadState("catalog", "Preparing item lookup indexes…");
-    window.GTNH_CATALOG = await RecipeCatalog.build(repo, dataset, yieldToBrowser);
+    let supplemental = null;
+    try { supplemental = await loadSupplemental(dataset); }
+    catch (error) { console.warn(`Supplemental recipes unavailable: ${error.message}`); }
+    window.GTNH_CATALOG = await RecipeCatalog.build(repo, dataset, yieldToBrowser, { supplemental });
     searchFilters = mountSearchFilters(window.GTNH_CATALOG, filters => { searchFilters = filters; renderSearchGrid(currentView.type !== "grid"); });
     resolveDataReady();
     // Install dependent APIs in registration order before enabling the UI.
@@ -511,6 +514,7 @@ function recipesFor(obj, mode) {
     if (recipe) out.push(recipe);
   }
 
+  for (const raw of window.GTNH_CATALOG?.supplementalRecipesFor?.(obj, mode) || []) out.push(raw);
   return out;
 }
 
@@ -1315,6 +1319,17 @@ function makeSlotGrid(recipe, label, types, dimensionOffset) {
   return wrap;
 }
 
+function makeSlotList(recipe, types) {
+  const ios = recipe.items.filter(io => types.includes(io.type));
+  if (!ios.length) return null;
+
+  const wrap = document.createElement("div");
+  wrap.className = "neiSubGrid neiSlotList";
+  wrap.style.setProperty("--nei-cols", String(Math.min(ios.length, 9)));
+  for (const io of ios) wrap.appendChild(makeNeiSlot(io));
+  return wrap;
+}
+
 function makeIoSide(recipe, label, itemTypes, fluidTypes, dimensionOffset) {
   const side = document.createElement("div");
   side.className = "neiIoSide";
@@ -1324,8 +1339,8 @@ function makeIoSide(recipe, label, itemTypes, fluidTypes, dimensionOffset) {
   title.textContent = label;
   side.appendChild(title);
 
-  const itemGrid = makeSlotGrid(recipe, "", itemTypes, dimensionOffset);
-  const fluidGrid = makeSlotGrid(recipe, "", fluidTypes, dimensionOffset + 2);
+  const itemGrid = makeSlotGrid(recipe, "", itemTypes, dimensionOffset) || makeSlotList(recipe, itemTypes);
+  const fluidGrid = makeSlotGrid(recipe, "", fluidTypes, dimensionOffset + 2) || makeSlotList(recipe, fluidTypes);
 
   if (itemGrid) side.appendChild(itemGrid);
   if (fluidGrid) side.appendChild(fluidGrid);

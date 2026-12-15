@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const iron = "i:minecraft:iron_ingot:0";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 async function ready(page) { await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); }
 test("favorites, recent history and library actions retain exact good IDs", async ({ page }, info) => {
   await page.goto(`./?item=${encodeURIComponent(iron)}`); await ready(page);

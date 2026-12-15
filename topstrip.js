@@ -75,7 +75,12 @@ function install() {
   checkOfflineUpdate(() => { const button = document.getElementById("toolOffline"); button.textContent = "Offline · update ready"; moreButton.classList.add("workspaceUpdate"); moreButton.setAttribute("aria-label", "More tools · update ready"); }).catch(() => {});
   const helpSeen = getPreference("gtnhnei_help_seen");
   if (helpSeen === "always") setTimeout(showHelp, 550);
-  else if (!helpSeen) setTimeout(() => { showHelp(); setPreference("gtnhnei_help_seen", "1"); }, 550);
+  else if (!helpSeen) setTimeout(() => {
+    try {
+      localStorage.setItem("gtnhnei_help_seen", "1");
+      showHelp();
+    } catch { /* Storage unavailable: never trap session-only users in a help dialog on every load. */ }
+  }, 550);
   document.addEventListener("keydown", event => {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.target.closest("input, textarea, select, [contenteditable], dialog, [role=dialog], [role=menu]") || document.querySelector("dialog[open], #gtnhCalcOverlay.show, #gtnhMatCalcOverlay.show")) return;
     const key = event.key.toLowerCase();

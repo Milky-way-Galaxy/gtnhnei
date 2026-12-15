@@ -23,6 +23,7 @@ test("returning visits use checked local data and recover a damaged cache", asyn
 });
 test("cache revision replacement is atomic and other pack versions are retained", async ({ page }) => {
   await page.goto("./"); await ready(page);
+  await expect.poll(() => page.evaluate(() => window.GTNH_DATABASE_LOAD.saved), { timeout: 30000 }).toBe(true);
   const result = await page.evaluate(async () => {
     const { databaseCache } = await import("./database-cache.js");
     const dataset = { ...window.GTNH_DATASETS.active, id: "cache-test" };

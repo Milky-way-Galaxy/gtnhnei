@@ -375,15 +375,18 @@
     renderFlow();
   }, true);
 
-  const buttonObserver = new MutationObserver(ensureButtonName);
+  const buttonObserver = typeof MutationObserver === "function" ? new MutationObserver(ensureButtonName) : null;
   const watchCalcOverlay = () => {
+    if (!buttonObserver) return false;
     const ov = document.getElementById("gtnhCalcOverlay");
     if (!ov) return false;
     buttonObserver.observe(ov, { childList: true, subtree: true });
     ensureButtonName();
     return true;
   };
-  if (!watchCalcOverlay()) {
+  if (!buttonObserver) {
+    setInterval(ensureButtonName, 500);
+  } else if (!watchCalcOverlay()) {
     const overlayWait = setInterval(() => { if (watchCalcOverlay()) clearInterval(overlayWait); }, 500);
   }
   window.addEventListener("load", () => { if (!watchCalcOverlay()) ensureButtonName(); });

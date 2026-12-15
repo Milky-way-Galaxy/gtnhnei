@@ -37,7 +37,7 @@
   const scheduleMark = () => {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(() => { scheduled = false; markExportTabs(); });
+    (typeof requestAnimationFrame === "function" ? requestAnimationFrame : callback => setTimeout(callback, 0))(() => { scheduled = false; markExportTabs(); });
   };
   const mo = new MutationObserver(scheduleMark);
   const watchOverlay = () => {

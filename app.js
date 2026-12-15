@@ -359,12 +359,13 @@ async function load() {
   try {
     const dataset = await loadDatasetSelection();
     const databaseStarted = performance.now();
-    const { buffer, source, saved } = await loadVerifiedDatabase(dataset, ({ received, total }) => {
+    const { buffer, source, saved, savePromise } = await loadVerifiedDatabase(dataset, ({ received, total }) => {
       const mb = (received / 1000000).toFixed(1);
       const size = total ? ` of ${(total / 1000000).toFixed(1)} MB` : " MB";
       setLoadState("fetch", `Downloading and decompressing: ${mb}${size}…`);
     }, { onStatus: setLoadState });
     window.GTNH_DATABASE_LOAD = { source, saved, databaseMs: performance.now() - databaseStarted };
+    if (savePromise) savePromise.then(done => { if (done) window.GTNH_DATABASE_LOAD.saved = true; });
     setLoadState("index", "Building the item and recipe index…");
     // Give the browser a paint opportunity before synchronous index construction.
     await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
@@ -502,7 +503,7 @@ function appendGridItems() {
 }
 
 function recipesFor(obj, mode) {
-  const arr = mode === "Production" ? obj.production : obj.consumption;
+  const arr = (mode === "Production" ? obj?.production : obj?.consumption) || [];
   const out = [];
 
   for (const ptr of arr) {
@@ -1268,7 +1269,7 @@ function makeNeiSlot(io) {
     probability.textContent = `${Number((io.probability * 100).toPrecision(4))}%`;
     slot.appendChild(probability); slot.title += ` · ${probability.textContent} chance`;
   }
-  attachControls(slot, io.goods);
+  if (shown) attachControls(slot, shown);
   return slot;
 }
 

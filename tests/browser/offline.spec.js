@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 const iron = "i:minecraft:iron_ingot:0";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 async function ready(page) { await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); }
 for (const version of ["2.8.0", "2.9.0"]) test(`a saved ${version} version reloads, searches and calculates with the network disconnected`, async ({ page, context }, info) => {
   test.setTimeout(120000);

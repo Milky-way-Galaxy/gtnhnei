@@ -65,7 +65,7 @@ export const databaseCache = createDatabaseCache();
 // Every cached buffer is checked against the selected manifest before parsing.
 // Bad/old/full/blocked storage is recoverable and never blocks a network load.
 export async function loadVerifiedDatabase(dataset, onProgress = () => {}, {
-  signal, cache = databaseCache, download = fetchDatabase, verify = verifyDatasetBuffer, onStatus = () => {}
+  signal, cache = databaseCache, download = fetchDatabase, verify = verifyDatasetBuffer, onStatus = () => {}, awaitSave = false
 } = {}) {
   const key = databaseKey(dataset);
   signal?.throwIfAborted();
@@ -92,6 +92,17 @@ export async function loadVerifiedDatabase(dataset, onProgress = () => {}, {
   await verify(buffer, dataset);
   signal?.throwIfAborted();
   let saved = false;
-  try { await cache.put(dataset, buffer); saved = true; } catch { /* Quota/private browsing must not break recipes. */ }
-  return { buffer, source: "network", saved };
+  let resolveSave;
+  const savePromise = new Promise(resolve => { resolveSave = resolve; });
+  const saveInBackground = async () => {
+    if (signal?.aborted) { resolveSave(false); return; }
+    try { await cache.put(dataset, buffer); saved = true; } catch { /* Quota/private browsing must not break recipes. */ }
+    resolveSave(saved);
+  };
+  // Parsing the verified buffer must not wait behind a full IndexedDB write.
+  // Callers that need the cache populated before returning (offline save) pass awaitSave.
+  if (typeof globalThis.requestIdleCallback === "function") globalThis.requestIdleCallback(() => { void saveInBackground(); }, { timeout: 3000 });
+  else setTimeout(() => { void saveInBackground(); }, 0);
+  if (awaitSave) await savePromise;
+  return { buffer, source: "network", saved, savePromise };
 }

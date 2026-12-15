@@ -1,9 +1,11 @@
 import { test, expect } from "@playwright/test";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 async function ready(page) { await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); }
 test("returning visits use checked local data and recover a damaged cache", async ({ page }) => {
   let downloads = 0;
   page.on("request", request => { if (request.url().endsWith("/data/data.bin")) downloads++; });
   await page.goto("./"); await ready(page);
+  await expect.poll(() => page.evaluate(() => window.GTNH_DATABASE_LOAD.saved), { timeout: 30000 }).toBe(true);
   expect(await page.evaluate(() => window.GTNH_DATABASE_LOAD)).toMatchObject({ source: "network", saved: true, databaseMs: expect.any(Number), startupMs: expect.any(Number) });
   await page.reload(); await ready(page);
   expect(await page.evaluate(() => window.GTNH_DATABASE_LOAD.source)).toBe("cache");
@@ -21,6 +23,7 @@ test("returning visits use checked local data and recover a damaged cache", asyn
 });
 test("cache revision replacement is atomic and other pack versions are retained", async ({ page }) => {
   await page.goto("./"); await ready(page);
+  await expect.poll(() => page.evaluate(() => window.GTNH_DATABASE_LOAD.saved), { timeout: 30000 }).toBe(true);
   const result = await page.evaluate(async () => {
     const { databaseCache } = await import("./database-cache.js");
     const dataset = { ...window.GTNH_DATASETS.active, id: "cache-test" };

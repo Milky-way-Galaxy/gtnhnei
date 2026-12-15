@@ -19,7 +19,9 @@ test("a verified cached database skips both network and gzip decompression", asy
 });
 test("a corrupted cache is evicted and replaced by a verified download", async () => {
   const options = setup("damaged");
-  assert.equal((await loadVerifiedDatabase(dataset, undefined, options)).source, "network");
+  const result = await loadVerifiedDatabase(dataset, undefined, options);
+  assert.equal(result.source, "network");
+  assert.equal(await result.savePromise, true);
   assert.deepEqual(options.counts(), { downloads: 1, writes: 1, deletes: 1 });
 });
 test("cache keys include both exact pack identity and content hash", () => {

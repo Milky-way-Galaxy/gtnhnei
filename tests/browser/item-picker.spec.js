@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 const epi = "f:gregtech:liquid_epichlorhydrin", iron = "i:minecraft:iron_ingot:0";
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
 async function ready(page, suffix = "") { await page.goto(`./${suffix}`); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); await page.locator("#toolCalc").click(); }
 test("NEI picker browses icons without typing and selects the exact fluid with litres", async ({ page }, info) => {
   const errors = []; page.on("pageerror", error => errors.push(error.message));

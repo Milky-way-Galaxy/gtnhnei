@@ -152,3 +152,28 @@ test("authentic 9 by 9 recipes retain every slot and scroll within the card on p
     }
   }
 });
+
+test("clicking an OreDict input slot opens its first alternative without page errors", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(String(error)));
+  await ready(page, "?dataset=gtnh-2.9.0");
+  const source = await page.evaluate(async () => {
+    const { Recipe, RecipeIoType, OreDict } = await import(window.GTNH_MODULE_URL("./dist/repository.js"));
+    const repo = window.GTNH_CATALOG.repository;
+    for (const pointer of repo.recipes) {
+      const recipe = repo.GetObject(pointer, Recipe);
+      const output = recipe.items.find(io => io.type === RecipeIoType.ItemOutput);
+      const oreIo = recipe.items.find(io => io.type === RecipeIoType.OreDictInput && io.goods instanceof OreDict && io.goods.items.length > 0);
+      if (!output || !oreIo) continue;
+      const first = oreIo.goods.items[0];
+      return { recipeId: recipe.id, goodId: output.goods.id, oreId: oreIo.goods.id, firstName: first.name || first.id };
+    }
+    throw new Error("The verified 2.9 dataset has no recipe with an OreDict input to click.");
+  });
+  await ready(page, `?dataset=gtnh-2.9.0&item=${encodeURIComponent(source.goodId)}&recipe=${encodeURIComponent(source.recipeId)}`);
+  const slot = page.locator(`#recipePage .neiSlot[title*="${source.oreId}"]`).first();
+  await expect(slot).toBeVisible();
+  await slot.click();
+  await expect(page.locator("#recipeItemName")).toHaveText(source.firstName);
+  expect(errors).toEqual([]);
+});

@@ -1,0 +1,7232 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "gtnh-2.8.0",
+  "source": {
+    "galaxySpaceJar": {
+      "version": "1.1.144-GTNH",
+      "sha256": "e2c5d87f2b2c28f5bf2e2af7cd3e81506d94278773f5f5e2dd99c5fdf29af3dd",
+      "rocketRecipesClassSha256": "38b67a85c5425c232048e3a7c2672bb9ff5f98389cb97740d787fced2f339662",
+      "verifiedIdenticalAcross": [
+        "1.1.121-GTNH",
+        "1.1.137-GTNH",
+        "1.1.144-GTNH",
+        "1.1.148-GTNH"
+      ]
+    },
+    "newHorizonsCoreMod": {
+      "file": "src/main/java/com/dreammaster/scripts/ScriptGalacticraft.java",
+      "tagsCompared": [
+        "2.8.0",
+        "2.9.0"
+      ],
+      "benchCoreIdenticalAcrossTags": true
+    },
+    "galacticraftJarForFieldMapping": {
+      "version": "3.4.37-GTNH",
+      "sha256": "96b7bc04bfdac155889ecddba865b374278d085289dd0d1d1ef1ba881fea8630"
+    },
+    "note": "Bench recipes are hard-coded Java registrations (GalaxySpace RocketRecipes + NHCoreMod ScriptGalacticraft); no .zs/config source exists. Cross-check against an in-game NEI dump before treating counts as final."
+  },
+  "recipes": [
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.spaceship:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 21
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.spaceship:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 21
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.spaceship:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 21
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.spaceship:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t2-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander2:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:2",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 25
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t2-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander2:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:2",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 26
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t2-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander2:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:2",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 26
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t2-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander2:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:2",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 26
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t3-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:3",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.itemTier3Rocket:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t3-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:3",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 29
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.itemTier3Rocket:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t3-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:3",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 29
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.itemTier3Rocket:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t3-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:3",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 29
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.itemTier3Rocket:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t4-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:4",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 31
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier4Rocket:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t4-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:4",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 32
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier4Rocket:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t4-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:4",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 32
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier4Rocket:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t4-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:4",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.heavyNoseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier4:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:1",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:2",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:1",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 32
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier4Rocket:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t5-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:5",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier5Rocket:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t5-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:5",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 34
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier5Rocket:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t5-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:5",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 34
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier5Rocket:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t5-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:5",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.MediumFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier5:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 34
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier5Rocket:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t6-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:6",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 38
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier6Rocket:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t6-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:6",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 39
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier6Rocket:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t6-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:6",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 39
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier6Rocket:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t6-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:6",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier3:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier6:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier3:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier3:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier2Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 39
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier6Rocket:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t7-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:7",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 41
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier7Rocket:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t7-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:7",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 42
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier7Rocket:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t7-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:7",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 42
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier7Rocket:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t7-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:7",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.LargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier7:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.Tier3Booster:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 42
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier7Rocket:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t8-rocket-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:8",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 42
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 43
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 44
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 45
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 46
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 47
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 48
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 49
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 50
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 51
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 52
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier8Rocket:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t8-rocket-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:8",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 42
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 43
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 44
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 45
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 46
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 47
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 48
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 49
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 50
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 51
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 52
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 53
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier8Rocket:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t8-rocket-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:8",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 42
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 43
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 44
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 45
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 46
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 47
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 48
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 49
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 50
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 51
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 52
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 53
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier8Rocket:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:gs-t8-rocket-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalaxySpace:item.ModuleLander3:0",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:8",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:dreamcraft:item.ExtraLargeFuelCanister:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyNoseConeTier4:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyPlateTier8:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketEngineTier4:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 35
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 36
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 37
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 38
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 39
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 40
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 41
+        },
+        {
+          "good": "i:dreamcraft:item.HeavyDutyRocketFinsTier4:0",
+          "amount": 1,
+          "slot": 42
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 43
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 44
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 45
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 46
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 47
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 48
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 49
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 50
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 51
+        },
+        {
+          "good": "i:dreamcraft:item.Tier4Booster:0",
+          "amount": 1,
+          "slot": 52
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 53
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalaxySpace:item.Tier8Rocket:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:buggy-m0",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:19",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:100",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 34
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.buggy:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:buggy-m1",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:19",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:100",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 35
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.buggy:1",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:buggy-m2",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:19",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:100",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 35
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.buggy:2",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:buggy-m3",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:19",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:1",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:100",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftCore:item.buggymat:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:23306",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.meteoricIronIngot:1",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:27306",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 29
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 30
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 31
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 32
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 33
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 34
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 35
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftCore:item.buggy:3",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:cargo-m11",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:14",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:101",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:3",
+          "amount": 1,
+          "slot": 21
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:11",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:cargo-m12",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:14",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:101",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:0",
+          "amount": 1,
+          "slot": 21
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:12",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:cargo-m13",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftCore:item.basicItem:14",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:101",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalaxySpace:item.ModuleSmallFuelCanister:0",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftCore:item.noseCone:0",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftCore:item.engine:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.rocketFins:0",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 21
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.spaceshipTier2:13",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    },
+    {
+      "id": "r:gtnh-atlas-supp:nasa-workbench:astro-miner",
+      "machine": "NASA Workbench",
+      "shapeless": false,
+      "dimensions": null,
+      "gtRecipe": null,
+      "inputs": [
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 1
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 2
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 3
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 4
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 5
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 6
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 7
+        },
+        {
+          "good": "i:GalacticraftMars:item.null:3",
+          "amount": 1,
+          "slot": 8
+        },
+        {
+          "good": "i:GalacticraftCore:item.steelPole:0",
+          "amount": 1,
+          "slot": 9
+        },
+        {
+          "good": "i:GalacticraftCore:item.steelPole:0",
+          "amount": 1,
+          "slot": 10
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 11
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 12
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:0",
+          "amount": 1,
+          "slot": 13
+        },
+        {
+          "good": "i:GalacticraftMars:item.orionDrive:0",
+          "amount": 1,
+          "slot": 14
+        },
+        {
+          "good": "i:GalacticraftMars:item.orionDrive:0",
+          "amount": 1,
+          "slot": 15
+        },
+        {
+          "good": "i:GalacticraftMars:item.orionDrive:0",
+          "amount": 1,
+          "slot": 16
+        },
+        {
+          "good": "i:GalacticraftMars:item.orionDrive:0",
+          "amount": 1,
+          "slot": 17
+        },
+        {
+          "good": "i:GalaxySpace:item.RocketControlComputer:102",
+          "amount": 1,
+          "slot": 18
+        },
+        {
+          "good": "i:GalacticraftCore:item.basicItem:14",
+          "amount": 1,
+          "slot": 19
+        },
+        {
+          "good": "i:GalacticraftCore:item.basicItem:14",
+          "amount": 1,
+          "slot": 20
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 21
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 22
+        },
+        {
+          "good": "i:GalacticraftCore:item.heavyPlating:0",
+          "amount": 1,
+          "slot": 23
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 24
+        },
+        {
+          "good": "i:IronChest:BlockIronChest:1",
+          "amount": 1,
+          "slot": 25
+        },
+        {
+          "good": "i:GalacticraftMars:item.itemBasicAsteroids:8",
+          "amount": 1,
+          "slot": 26
+        },
+        {
+          "good": "i:GalacticraftMars:tile.beamReceiver:0",
+          "amount": 1,
+          "slot": 27
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:32603",
+          "amount": 1,
+          "slot": 28
+        },
+        {
+          "good": "i:gregtech:gt.metaitem.01:32603",
+          "amount": 1,
+          "slot": 29
+        }
+      ],
+      "outputs": [
+        {
+          "good": "i:GalacticraftMars:item.itemAstroMiner:0",
+          "amount": 1,
+          "slot": 0
+        }
+      ]
+    }
+  ]
+}

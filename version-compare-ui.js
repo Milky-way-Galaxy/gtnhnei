@@ -1,5 +1,5 @@
 import { loadVerifiedDatabase } from "./database-cache.js";
-import { selectDataset } from "./datasets.js";
+import { selectDataset, loadSupplemental } from "./datasets.js";
 import { loadRepository, yieldToBrowser } from "./repository-loader.js";
 import { RecipeCatalog } from "./recipe-data.js";
 import { compareRecipes } from "./recipe-compare.js";
@@ -39,8 +39,13 @@ async function compare() {
     signal.throwIfAborted();status.textContent="Indexing comparison data…";
     const repository=await loadRepository(buffer,{yieldControl:yieldToBrowser,signal,publish:false});
     if(repository.items.length!==other.items||repository.fluids.length!==other.fluids||repository.recipes.length!==other.recipes)throw new Error("Comparison dataset record counts do not match its manifest.");
+    let supplemental=null;
+    try { supplemental=await loadSupplemental(other,{signal}); } catch { /* Comparison still works on binary recipes. */ }
+    signal.throwIfAborted();
     // No shared current repository or full name index is published for this view.
-    const catalog=new RecipeCatalog(repository,other,{deferIndexes:true}), good=repository.GetById(context.id);
+    const catalog=new RecipeCatalog(repository,other,{deferIndexes:true});
+    if (supplemental) catalog.addSupplemental(supplemental);
+    const good=repository.GetById(context.id);
     const before=context.catalog.recipes(context.catalog.resolve(context.id),context.mode), after=good?catalog.recipes(good,context.mode):[];
     signal.throwIfAborted();if(current!==sequence)return;
     result=compareRecipes(before,after);renderResults(other,!good);status.textContent="Comparison complete. Your active recipe dataset and saved plans are unchanged.";

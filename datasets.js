@@ -9,7 +9,8 @@ export function validateManifest(manifest) {
     ids.add(dataset.id);
     if (dataset.available && (!SUPPORTED_DATA_VERSIONS.includes(dataset.format) || !/^[a-f0-9]{64}$/.test(dataset.sha256 || "") || !/^[a-f0-9]{64}$/.test(dataset.uncompressedSha256 || "") ||
       !dataset.packVersion || !/^[a-f0-9]{40}$/.test(dataset.sourceRevision || "") || !dataset.source || !dataset.dataUrl || !dataset.atlasUrl)) throw new Error(`Dataset ${dataset.id} lacks verified provenance, supported format, or checksums.`);
-    if (dataset.available && [dataset.dataUrl, dataset.atlasUrl].some(path => /^(?:\/|[a-z]+:)|\.\./i.test(path))) throw new Error("Datasets must use local relative asset paths.");
+    if (dataset.available && dataset.supplementalUrl && (!/^[a-f0-9]{64}$/.test(dataset.supplementalSha256 || "") || !Number.isInteger(dataset.supplementalRecipes) || dataset.supplementalRecipes < 1)) throw new Error(`Dataset ${dataset.id} lacks verified supplemental provenance.`);
+    if (dataset.available && [dataset.dataUrl, dataset.atlasUrl, dataset.supplementalUrl].filter(Boolean).some(path => /^(?:\/|[a-z]+:)|\.\./i.test(path))) throw new Error("Datasets must use local relative asset paths.");
   }
   if (!manifest.datasets.some(dataset => dataset.id === manifest.default && dataset.available)) throw new Error("The default recipe dataset is unavailable.");
   return manifest;
@@ -37,6 +38,18 @@ export async function loadDatasetSelection() {
   document.documentElement.style.setProperty("--atlas-image", `url("${dataset.atlasUrl}?sha=${dataset.atlasSha256}")`);
   window.dispatchEvent(new Event("gtnh-dataset-selected"));
   return dataset;
+}
+export async function loadSupplemental(dataset, { signal } = {}) {
+  if (!dataset.supplementalUrl) return null;
+  const response = await fetch(dataset.supplementalUrl, { signal });
+  if (!response.ok) throw new Error(`Supplemental recipe data could not load (HTTP ${response.status}).`);
+  const buffer = await response.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  const hash = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
+  if (hash !== dataset.supplementalSha256) throw new Error("Supplemental recipe data checksum does not match the selected version.");
+  const payload = JSON.parse(new TextDecoder().decode(buffer));
+  if (payload?.datasetId !== dataset.id || payload?.schemaVersion !== 1 || !Array.isArray(payload.recipes) || payload.recipes.length !== dataset.supplementalRecipes) throw new Error("Supplemental recipe data does not match the selected version.");
+  return payload;
 }
 export async function verifyDatasetBuffer(buffer, dataset) {
   const format = new DataView(buffer).getInt32(0, true);

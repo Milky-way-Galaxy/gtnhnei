@@ -14,6 +14,9 @@ export class RecipeCatalog {
     this.byName = new Map();
     this.byCompact = new Map();
     this.recipeCache = new Map();
+    this.supplementalByGood = new Map();
+    this.supplementalIssues = [];
+    this.supplementalRecipes = [];
     if (!deferIndexes) for (const good of this.goods) this.indexGood(good);
   }
   indexGood(good) {
@@ -24,12 +27,13 @@ export class RecipeCatalog {
       this.byName.set(name, matches);
       if (!this.byCompact.has(compactName(name))) this.byCompact.set(compactName(name), good);
   }
-  static async build(repository, dataset, yieldControl) {
+  static async build(repository, dataset, yieldControl, { supplemental = null } = {}) {
     const catalog = new RecipeCatalog(repository, dataset, { deferIndexes: true });
     for (let offset = 0; offset < catalog.goods.length; offset += 2000) {
       for (const good of catalog.goods.slice(offset, offset + 2000)) catalog.indexGood(good);
       await yieldControl();
     }
+    if (supplemental) catalog.addSupplemental(supplemental);
     return catalog;
   }
   describe(good) {
@@ -51,8 +55,53 @@ export class RecipeCatalog {
     return this.resolve(query) || this.matches(query)[0] || this.byCompact.get(compactName(query)) ||
       this.goods.find(good => (good.name || "").toLowerCase().includes(String(query).toLowerCase()));
   }
+  _suppIndex(id, key) {
+    let entry = this.supplementalByGood.get(id);
+    if (!entry) { entry = { production: [], consumption: [] }; this.supplementalByGood.set(id, entry); }
+    return entry[key];
+  }
+  addSupplemental(payload) {
+    for (const entry of payload?.recipes || []) {
+      try {
+        if (!entry?.id || typeof entry.id !== "string") throw new Error("missing recipe id");
+        if (this.repository.GetById(entry.id)) throw new Error("already present in the binary dataset");
+        const convert = (io, type) => {
+          const goods = this.repository.GetById(io?.good);
+          if (!goods) throw new Error(`unresolvable good ${io?.good}`);
+          const amount = Number(io.amount ?? 1);
+          if (!Number.isFinite(amount) || amount < 0) throw new Error(`invalid amount for ${io.good}`);
+          return { type, goods, slot: io.slot ?? 0, amount, probability: 1 };
+        };
+        const inputs = (entry.inputs || []).map(io => {
+          const goods = this.repository.GetById(io?.good);
+          const type = goods instanceof Fluid ? RecipeIoType.FluidInput : goods instanceof OreDict ? RecipeIoType.OreDictInput : RecipeIoType.ItemInput;
+          return convert(io, type);
+        });
+        const outputs = (entry.outputs || []).map(io => {
+          const goods = this.repository.GetById(io?.good);
+          if (goods instanceof OreDict) throw new Error(`invalid output ${io.good}`);
+          return convert(io, goods instanceof Fluid ? RecipeIoType.FluidOutput : RecipeIoType.ItemOutput);
+        });
+        if (!inputs.length || !outputs.length) throw new Error("recipe needs inputs and outputs");
+        const raw = { id: entry.id, items: [...inputs, ...outputs],
+          recipeType: { name: entry.machine || "NASA Workbench", dimensions: entry.dimensions ?? null, shapeless: !!entry.shapeless, singleblocks: [], multiblocks: [], defaultCrafter: null },
+          gtRecipe: entry.gtRecipe ?? null };
+        for (const io of outputs) this._suppIndex(io.goods.id, "production").push(raw);
+        for (const io of inputs) this._suppIndex(io.goods.id, "consumption").push(raw);
+        this.supplementalRecipes.push(raw);
+      } catch (error) {
+        this.supplementalIssues.push(`${entry?.id || "<missing id>"}: ${error.message}`);
+      }
+    }
+  }
+  supplementalRecipesFor(obj, mode) {
+    const key = mode === "Usage" ? "consumption" : "production";
+    return [...(this.supplementalByGood.get(obj?.id)?.[key] || [])];
+  }
   recipes(good, mode = "production") {
-    return [...(good?.[mode] || [])].map(ptr => this.recipe(this.repository.GetObject(ptr, Recipe))).filter(Boolean);
+    const base = [...(good?.[mode] || [])].map(ptr => this.recipe(this.repository.GetObject(ptr, Recipe))).filter(Boolean);
+    const extra = (this.supplementalByGood.get(good?.id)?.[mode] || []).map(raw => this.recipe(raw)).filter(Boolean);
+    return [...base, ...extra];
   }
   recipe(raw) {
     if (!raw) return null;

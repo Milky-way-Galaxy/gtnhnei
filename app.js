@@ -258,6 +258,25 @@ function esc(s) {
 }
 
 const loadedAtlasTiles = new Set();
+function preloadAtlasTiles(dataset) {
+  const tiles = dataset?.atlasTiles?.tiles;
+  if (!tiles?.length) return;
+  let index = 0;
+  const schedule = () => {
+    if (typeof requestIdleCallback === "function") requestIdleCallback(step, { timeout: 2000 });
+    else setTimeout(step, 50);
+  };
+  const step = () => {
+    const deadline = Date.now() + 50;
+    while (index < tiles.length && Date.now() < deadline) {
+      const tile = tiles[index++];
+      const url = `${tile.url}?atlas=${tile.sha256}`;
+      if (!loadedAtlasTiles.has(url)) { loadedAtlasTiles.add(url); const preload = new Image(); preload.src = url; }
+    }
+    if (index < tiles.length) schedule();
+  };
+  schedule();
+}
 function setIcon(el, iconId) {
   const tile = atlasTileForIcon(window.GTNH_DATASETS?.active, iconId);
   if (tile) {
@@ -412,6 +431,7 @@ async function load() {
     renderSearchGrid(false);
     window.GTNH_DATABASE_LOAD.startupMs = performance.now() - started;
     setLoadState("ready", `Loaded ${allGoods.length} items/fluids`);
+    preloadAtlasTiles(dataset);
     const params = new URLSearchParams(location.search), linkedId = params.get("item");
     if (linkedId) {
       const linked = window.GTNH_CATALOG.resolve(linkedId);

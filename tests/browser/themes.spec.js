@@ -44,7 +44,10 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
           buttonBg: picked("#toolMore").backgroundColor,
           buttonColor: picked("#toolMore").color,
           inputBg: picked("#search").backgroundColor,
-          dialogColor: getComputedStyle(document.querySelector(".atlasDialog")).color
+          dialogColor: getComputedStyle(document.querySelector(".atlasDialog")).color,
+          font: getComputedStyle(document.body).fontFamily,
+          buttonShadow: picked("#toolMore").textShadow,
+          disabledOpacity: getComputedStyle(document.querySelector("#navBack")).opacity
         };
       });
       expect(colors.panelVar).toBe("#c6c6c6");
@@ -58,6 +61,9 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
       expect(colors.buttonColor).toBe("rgb(255, 255, 255)");
       expect(colors.inputBg).toBe("rgb(0, 0, 0)");
       expect(colors.dialogColor).toBe("rgb(27, 27, 27)");
+      expect(colors.font).toContain("Minecraftia NEI");
+      expect(colors.buttonShadow).toBe("none");
+      expect(colors.disabledOpacity).toBe("0.8");
     }
   }
   await page.reload(); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();

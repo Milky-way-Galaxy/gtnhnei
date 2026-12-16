@@ -38,9 +38,10 @@ that the selection lasts for this tab.
 NEI Classic (the default for first visits) recreates the in-game NEI
 screen around the whole app: a dark dim backdrop like NEI over a dimmed
 world, light #c6c6c6 beveled recipe windows and panels, #8b8b8b slot wells,
-stone buttons with white shadowed text, black text fields, and the vanilla
-dark tooltip, sampled from the NEI recipebg/inventory textures and the
-vanilla button palette, rather than a complete replica of every GTNH
+stone buttons, black text fields, the bundled Minecraftia pixel font
+(no CSS button shadows), and the vanilla dark tooltip, sampled from the
+NEI recipebg/inventory textures and the vanilla button palette, rather
+than a complete replica of every GTNH
 machine GUI.
 It uses the same verified item/fluid quantities,
 probabilities, slot positions and icon atlas as the other themes. Large crafting

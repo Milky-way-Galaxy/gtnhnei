@@ -45,7 +45,7 @@ COREMOD_RAW = (
     "https://raw.githubusercontent.com/GTNewHorizons/NewHorizonsCoreMod/{tag}/"
     "src/main/java/com/dreammaster/scripts/ScriptGalacticraft.java"
 )
-COREMOD_TAGS = ["2.8.0", "2.9.0"]
+COREMOD_TAGS = ["2.7.4", "2.8.0", "2.9.0"]
 GC_JAR_FOR_MAPPING = {"version": "3.4.37-GTNH",
                       "sha256": "96b7bc04bfdac155889ecddba865b374278d085289dd0d1d1ef1ba881fea8630"}
 
@@ -137,9 +137,16 @@ def expr_key(expr):
     m = re.fullmatch(r"new ItemStack\((.+)\)", expr)
     if m:
         return itemstack_key(m.group(1))
-    m = re.fullmatch(r'getModItem\(GalaxySpace\.ID,\s*"([^"]+)",\s*1(?:,\s*(\d+))?\)', expr)
+    m = re.fullmatch(r'getModItem\(([\w.]+),\s*"([^"]+)",\s*1(?:,\s*(\d+))?\)', expr)
     if m:
-        return f"moditem:{m.group(1)}@{int(m.group(2) or 0)}"
+        mod_expr, internal, meta = m.group(1), m.group(2), int(m.group(3) or 0)
+        if re.search(r"GALAXYSPACE", mod_expr, re.I):
+            mod = "GalaxySpace"
+        elif re.search(r"GREGTECH", mod_expr, re.I):
+            mod = "gregtech"
+        else:
+            raise ValueError(f"unrecognized getModItem mod expression: {mod_expr!r}")
+        return f"moditem:{mod}:{internal}@{meta}"
     m = re.fullmatch(r"RecipeUtil\.getChestItemStack\(1,\s*(\d+)\)", expr)
     if m:
         return f"chest@{m.group(1)}"
@@ -148,6 +155,8 @@ def expr_key(expr):
         return f"unificator:{m.group(1)}/{m.group(2)}"
     m = re.fullmatch(r"ItemList\.(\w+)\.get\(1\)", expr)
     if m:
+        if m.group(1) == "Electric_Motor_EV":
+            return "moditem:gregtech:gt.metaitem.01@32603"
         return f"itemlist:{m.group(1)}"
     raise ValueError(f"unrecognized bench item expression: {expr!r}")
 
@@ -330,8 +339,9 @@ def resolve(key, goods):
         mod, internal = FIELD_MAP[field]
         hits = [g for g in goods if g["mod"] == mod and _norm_internal(g["internalName"]) == _norm_internal(internal) and g["damage"] == int(meta)]
     elif key.startswith("moditem:"):
-        internal, meta = key[8:].rsplit("@", 1)
-        hits = [g for g in goods if g["mod"] == "GalaxySpace" and _norm_internal(g["internalName"]) == _norm_internal(internal) and g["damage"] == int(meta)]
+        mod, rest = key[8:].split(":", 1)
+        internal, meta = rest.rsplit("@", 1)
+        hits = [g for g in goods if g["mod"] == mod and _norm_internal(g["internalName"]) == _norm_internal(internal) and g["damage"] == int(meta)]
     elif key.startswith("chest@"):
         meta = int(key.split("@", 1)[1])
         hits = [g for g in goods if g["mod"] == "IronChest" and g["internalName"] == "BlockIronChest" and g["damage"] == meta]
@@ -364,7 +374,7 @@ def build_dataset(dataset, raw_recipes, work):
         "source": {
             "galaxySpaceJar": {"version": GS_VERSION, "sha256": GS_JAR_SHA256,
                                "rocketRecipesClassSha256": ROCKET_RECIPES_CLASS_SHA256,
-                               "verifiedIdenticalAcross": ["1.1.121-GTNH", "1.1.137-GTNH", "1.1.144-GTNH", "1.1.148-GTNH"]},
+                               "verifiedIdenticalAcross": ["1.1.107-GTNH-pre", "1.1.113-GTNH", "1.1.121-GTNH", "1.1.137-GTNH", "1.1.144-GTNH", "1.1.148-GTNH"]},
             "newHorizonsCoreMod": {"file": "src/main/java/com/dreammaster/scripts/ScriptGalacticraft.java",
                                    "tagsCompared": COREMOD_TAGS, "benchCoreIdenticalAcrossTags": True},
             "galacticraftJarForFieldMapping": GC_JAR_FOR_MAPPING,
@@ -400,7 +410,8 @@ def main():
         era_recipes = {}
         for tag in COREMOD_TAGS:
             era_recipes[tag] = parse_nh_scripts(fetch_text(COREMOD_RAW.format(tag=tag)))
-        if era_recipes[COREMOD_TAGS[0]] != era_recipes[COREMOD_TAGS[1]]:
+        first_era = era_recipes[COREMOD_TAGS[0]]
+        if any(v != first_era for v in era_recipes.values()):
             raise SystemExit("NHCoreMod bench registrations differ between pack tags; refusing to guess which era wins")
         raw_recipes = gs_recipes + era_recipes[COREMOD_TAGS[1]]
         outputs = {}

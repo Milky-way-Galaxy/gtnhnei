@@ -47,6 +47,9 @@ test("EBF recipes on 2.7.4 expose verified coil heat to the machine model", () =
     const recipe = catalog.recipe(raw);
     if (recipe.metadata.some(meta => meta.key === "coil_heat")) heated.push(recipe);
   }
-  assert.equal(heated.length, 1194);
+  // 1194 recipes carry heat text overall; 1111 are crafted by the plain
+  // Electric Blast Furnace (the rest use other blast-furnace tiers, for
+  // which ebfRecipeHeat correctly returns null by exact crafter check).
+  assert.equal(heated.length, 1111);
   for (const recipe of heated.slice(0, 25)) assert.notEqual(ebfRecipeHeat(recipe), null);
 });

@@ -32,4 +32,5 @@ for (const dataset of manifest.datasets.filter(value=>value.available)) {
   }
   for (const tile of dataset.atlasTiles?.tiles || []) await access(resolve(root, tile.url));
 }
+await access(resolve(root, "assets/fonts/Minecraftia.woff2"));
 console.log(`Static site valid: ${files.length} local assets, ${checked.size} JavaScript modules/scripts. No bundling needed for GitHub Pages.`);

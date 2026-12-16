@@ -1,4 +1,9 @@
 /* Palettes change presentation only; recipe slots retain their real dimensions. */
+@font-face {
+  font-family: "Minecraftia NEI";
+  src: url("assets/fonts/Minecraftia.woff2") format("woff2");
+  font-display: swap;
+}
 :root[data-theme=atlas-classic] {
   --bg: #0b1320;
   --panel: #111c29;
@@ -19,6 +24,7 @@
 }
 :root[data-theme=nei-classic] {
   color-scheme: dark;
+  font-family: "Minecraftia NEI", ui-monospace, "Courier New", monospace;
   scrollbar-color: #7d7d7d #23262e;
   --bg: #23262e;
   --panel: #c6c6c6;
@@ -26,7 +32,7 @@
   --panel3: #8b8b8b;
   --panel4: #d3d3d3;
   --text: #ececec;
-  --muted: #b4b7bb;
+  --muted: #d8d8d8;
   --line: #45484c;
   --control-line: #a0a0a0;
   --accent: #ffffa0;
@@ -39,6 +45,7 @@
   --tooltip-text: #ffffff;
   --tooltip-muted: #d8d8d8;
 }
+:root[data-theme=nei-classic] body { font-family: "Minecraftia NEI", ui-monospace, "Courier New", monospace; }
 :root[data-theme=nei-classic] .atlasDialog,
 :root[data-theme=nei-classic] .atlasMenu,
 :root[data-theme=nei-classic] #gtnhCalcOverlay,
@@ -88,8 +95,9 @@
 :root[data-theme=nei-classic] .app,
 :root[data-theme=nei-classic] .atlasDialog,
 :root[data-theme=nei-classic] .atlasMenu { border: 2px solid; border-color: #ffffff #555555 #555555 #ffffff; border-radius: 0; }
-:root[data-theme=nei-classic] button { background: #6f6f6f; color: #ffffff; text-shadow: 1px 1px 0 #383838; border: 2px solid; border-color: #a8a8a8 #565656 #565656 #a8a8a8; border-radius: 0; }
+:root[data-theme=nei-classic] button { background: #6f6f6f; color: #ffffff; text-shadow: none; border: 2px solid; border-color: #a8a8a8 #565656 #565656 #a8a8a8; border-radius: 0; }
 :root[data-theme=nei-classic] button:not(:disabled):hover { background: #7d7d7d; color: #ffffa0; }
+:root[data-theme=nei-classic] button:disabled { opacity: .8; }
 :root[data-theme=nei-classic] button[aria-pressed=true] { background: #565656; color: #ffffa0; border-color: #2b2b2b #a8a8a8 #a8a8a8 #2b2b2b; }
 :root[data-theme=nei-classic] #breadcrumb button[aria-pressed=true] { background: #565656; color: #ffffa0; }
 :root[data-theme=nei-classic] input,

@@ -37,6 +37,23 @@ window.GTNH_MODULE_URL = path => {
 const defaultPageTitle = document.title;
 const defaultMetaDescription = document.querySelector('meta[name="description"]')?.content || "";
 const defaultCanonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+let visitRecorded = false;
+function recordVisitToday() {
+  if (visitRecorded) return;
+  visitRecorded = true;
+  const now = new Date();
+  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  let data = { days: {}, total: 0 };
+  try { data = { ...data, ...(JSON.parse(localStorage.getItem("gtnh_atlas_visits_v1") || "{}")) }; } catch { /* Session-only counter below. */ }
+  if (!data.days || typeof data.days !== "object") data.days = {};
+  data.days[day] = (Number(data.days[day]) || 0) + 1;
+  data.total = (Number(data.total) || 0) + 1;
+  data.lastDay = day;
+  data.days = Object.fromEntries(Object.entries(data.days).sort(([a], [b]) => b.localeCompare(a)).slice(0, 30));
+  try { localStorage.setItem("gtnh_atlas_visits_v1", JSON.stringify(data)); } catch { /* Session-only counter still displays. */ }
+  const label = document.getElementById("visitToday");
+  if (label) label.textContent = `Visited today: ${data.days[day]} · ${data.total} total visits on this device`;
+}
 function setPageMeta(title, description, canonical) {
   document.title = title;
   const meta = document.querySelector('meta[name="description"]');
@@ -389,6 +406,7 @@ window.addEventListener("resize", refreshTipPosition);
 async function load() {
   if (loading) return;
   loading = true;
+  recordVisitToday();
   const started = performance.now();
   setLoadState("fetch", "Fetching and decompressing recipe database…");
   try {

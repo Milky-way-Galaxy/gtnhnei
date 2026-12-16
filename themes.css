@@ -19,6 +19,7 @@
 }
 :root[data-theme=nei-classic] {
   color-scheme: light;
+  scrollbar-color: #7d7d7d #c6c6c6;
   --bg: #b8b8b8;
   --panel: #c6c6c6;
   --panel2: #bebebe;
@@ -64,7 +65,19 @@
 :root[data-theme=nei-classic] .recipe .neiArrow { color: #555; text-shadow: 1px 1px #eee; }
 :root[data-theme=nei-classic] .recipe .badge { background: #d3d3d3; border-color: #8a8a8a; border-radius: 0; }
 :root[data-theme=nei-classic] .recipeDetails { background: transparent; }
-:root[data-theme=nei-classic] .recipeActions button, :root[data-theme=nei-classic] .recipeActions a { border-color: #666; color: #303030; background: #d0d0d0; border-radius: 0; }
+:root[data-theme=nei-classic] .recipeActions button, :root[data-theme=nei-classic] .recipeActions a { border-color: #a8a8a8 #565656 #565656 #a8a8a8; color: #ffffff; background: #6f6f6f; border-radius: 0; }
+:root[data-theme=nei-classic] .app,
+:root[data-theme=nei-classic] .atlasDialog,
+:root[data-theme=nei-classic] .atlasMenu { border: 2px solid; border-color: #ffffff #555555 #555555 #ffffff; border-radius: 0; }
+:root[data-theme=nei-classic] button { background: #6f6f6f; color: #ffffff; text-shadow: 1px 1px 0 #383838; border: 2px solid; border-color: #a8a8a8 #565656 #565656 #a8a8a8; border-radius: 0; }
+:root[data-theme=nei-classic] button:not(:disabled):hover { background: #7079a8; color: #ffffa0; }
+:root[data-theme=nei-classic] button[aria-pressed=true] { background: #565656; color: #ffffa0; border-color: #2b2b2b #a8a8a8 #a8a8a8 #2b2b2b; }
+:root[data-theme=nei-classic] #breadcrumb button[aria-pressed=true] { background: #565656; color: #ffffa0; }
+:root[data-theme=nei-classic] input,
+:root[data-theme=nei-classic] select,
+:root[data-theme=nei-classic] textarea { background: #000000; color: #ffffff; border: 1px solid #a0a0a0; border-radius: 0; }
+:root[data-theme=nei-classic] input::placeholder { color: #a0a0a0; }
+:root[data-theme=nei-classic] .slot { background: #8b8b8b; border: 2px solid; border-color: #373737 #ffffff #ffffff #373737; border-radius: 0; }
 #atlasThemeDialog { width: min(540px, calc(100vw - 16px)); }
 .themeOptions { border: 0; padding: 0; margin: 0; min-width: 0; }
 .themeOptions legend { margin-bottom: 8px; color: var(--muted); font-size: 13px; }

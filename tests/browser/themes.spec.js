@@ -10,6 +10,11 @@ async function picker(page) {
   return page.getByRole("dialog", { name: "Theme", exact: true });
 }
 
+test("first visits default to NEI Classic", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "nei-classic");
+});
+
 test("themes switch real recipe surfaces without changing quantities, plans or exports and survive reload", async ({ page }, info) => {
   await ready(page);
   const recipeRows = () => page.locator("#recipePage .recipe").evaluateAll(cards => cards.map(card => ({ id: card.dataset.recipeId, amounts: [...card.querySelectorAll(".neiAmount")].map(el => el.textContent) })));
@@ -33,7 +38,10 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
           app: picked(".app").backgroundColor,
           recipe: picked("#recipePage .recipe").backgroundColor,
           slot: picked("#recipePage .neiSlot").backgroundColor,
-          tip: getComputedStyle(document.getElementById("tip")).backgroundColor
+          tip: getComputedStyle(document.getElementById("tip")).backgroundColor,
+          buttonBg: picked("#toolMore").backgroundColor,
+          buttonColor: picked("#toolMore").color,
+          inputBg: picked("#search").backgroundColor
         };
       });
       expect(colors.panelVar).toBe("#c6c6c6");
@@ -41,6 +49,9 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
       expect(colors.recipe).toBe("rgb(198, 198, 198)");
       expect(colors.slot).toBe("rgb(139, 139, 139)");
       expect(colors.tip).toBe("rgb(16, 0, 16)");
+      expect(colors.buttonBg).toBe("rgb(111, 111, 111)");
+      expect(colors.buttonColor).toBe("rgb(255, 255, 255)");
+      expect(colors.inputBg).toBe("rgb(0, 0, 0)");
     }
   }
   await page.reload(); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
@@ -52,13 +63,13 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
 
 test("invalid saved themes recover and storage failure keeps a usable session theme", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("gtnh_atlas_theme_v1", "retired-theme"));
-  await ready(page); await expect(page.locator("html")).toHaveAttribute("data-theme", "graphite");
+  await ready(page); await expect(page.locator("html")).toHaveAttribute("data-theme", "nei-classic");
   const result = await page.evaluate(() => {
     let message; try { window.GTNH_THEME.select("missing-theme"); } catch (error) { message = error.message; }
     Object.defineProperty(window, "localStorage", { get() { throw new DOMException("Storage disabled", "SecurityError"); } });
     return { message, theme: window.GTNH_THEME.current };
   });
-  expect(result).toEqual({ message: "Unknown Atlas theme.", theme: "graphite" });
+  expect(result).toEqual({ message: "Unknown Atlas theme.", theme: "nei-classic" });
   const dialog = await picker(page);
   await dialog.getByRole("radio", { name: "Atlas Classic", exact: true }).check();
   await expect(dialog.locator("#atlasThemeStatus")).toContainText("Applied for this tab");

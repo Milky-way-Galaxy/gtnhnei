@@ -47,7 +47,7 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
           dialogColor: getComputedStyle(document.querySelector(".atlasDialog")).color,
           font: getComputedStyle(document.body).fontFamily,
           buttonShadow: picked("#toolMore").textShadow,
-          disabledOpacity: getComputedStyle(document.querySelector("#navBack")).opacity
+          disabledOpacity: getComputedStyle(document.querySelector("#navForward")).opacity
         };
       });
       expect(colors.panelVar).toBe("#c6c6c6");

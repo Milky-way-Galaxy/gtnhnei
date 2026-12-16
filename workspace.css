@@ -11,11 +11,11 @@ input[type=checkbox] { accent-color: var(--atlas-accent); }
 html { height: 100%; }
 body { height: 100dvh; display: flex; flex-direction: column; gap: 6px; padding: 8px; }
 body > .app { flex: 1 1 0; min-height: 0; height: auto; }
-#seoIntro.seoIntro { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; width: 100%; max-width: none; margin: 0; padding: 10px 14px; border-radius: 6px; }
-#seoIntro.seoIntro h1 { grid-column: 1; font-size: 21px; margin: 0; color: var(--text); }
-#seoIntro.seoIntro p { grid-column: 1; font-size: 13px; margin: 4px 0 0; color: var(--atlas-muted); }
+#seoIntro.seoIntro { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; width: 100%; max-width: none; margin: 0; padding: 6px 10px; border-radius: 6px; }
+#seoIntro.seoIntro h1 { grid-column: 1; font-size: 17px; margin: 0; color: var(--text); }
+#seoIntro.seoIntro p { grid-column: 1; font-size: 12px; line-height: 1.35; margin: 2px 0 0; color: var(--atlas-muted); }
 #seoIntro .seoIntroClose { position: static; grid-column: 2; grid-row: 1 / 3; width: auto; height: auto; min-height: 44px; padding: 8px 12px; font-size: 13px; }
-#gtnhToolStrip { display: flex; flex: none; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 8px; overflow: visible; border-bottom: 1px solid var(--atlas-border); background: var(--atlas-surface); }
+#gtnhToolStrip { display: flex; flex: none; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 4px 6px; overflow: visible; border-bottom: 1px solid var(--atlas-border); background: var(--atlas-surface); }
 #gtnhToolStrip > button { flex: 0 0 auto; min-height: 44px; height: auto; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
 #gtnhToolStrip #toolMore { min-width: 44px; font-size: 24px; line-height: 1; padding: 0 8px; margin-left: auto; }
 #gtnhToolStrip .workspaceUpdate { border-color: var(--accent); color: var(--accent); }
@@ -30,11 +30,11 @@ body > .app { flex: 1 1 0; min-height: 0; height: auto; }
 .atlasMenu small { display: block; margin-top: 4px; font-weight: 400; font-size: 12px; color: var(--atlas-muted); white-space: normal; }
 .atlasMenu a { border-top: 1px solid var(--atlas-border); color: var(--atlas-accent); font-size: 13px; }
 .topbar .title { display: none; }
-.topbar { grid-template-columns: 44px 44px minmax(0, 1fr) 44px; gap: 6px; padding: 8px; }
-.topbar #search, .topbar > button { height: 44px; font-size: 16px; }
+.topbar { grid-template-columns: 40px 40px minmax(0, 1fr) 40px; gap: 5px; padding: 5px 6px; }
+.topbar #search, .topbar > button { height: 40px; font-size: 16px; }
 #search::placeholder { color: var(--atlas-muted); }
 #status { flex: none; font-size: 12px; padding: 5px 10px; }
-.searchSummary { display: flex; align-items: center; flex: none; min-width: 0; min-height: 44px; border-bottom: 1px solid var(--atlas-border); }
+.searchSummary { display: flex; align-items: center; flex: none; min-width: 0; min-height: 32px; border-bottom: 1px solid var(--atlas-border); }
 .searchSummary #status { flex: 1; min-width: 0; border: 0; }
 .atlasGridLimitPanel { display: flex; align-items: center; flex: none; padding: 4px 8px 4px 0; border: 0; margin: 0; }
 .atlasGridLimitBtns { gap: 4px; margin: 0; }

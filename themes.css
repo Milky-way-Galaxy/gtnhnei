@@ -56,7 +56,7 @@
   color: #1b1b1b;
 }
 :root[data-theme=nei-classic] .topbar,
-:root[data-theme=nei-classic] #gtnhToolStrip { background: #22262e; }
+:root[data-theme=nei-classic] #gtnhToolStrip { background: #2b3038; }
 :root[data-theme=nei-classic] .recipe {
   --bg: #b4b4b4;
   --panel: #c6c6c6;
@@ -84,6 +84,7 @@
 :root[data-theme=nei-classic] .recipe .badge { background: #d3d3d3; border-color: #8a8a8a; border-radius: 0; }
 :root[data-theme=nei-classic] .recipeDetails { background: transparent; }
 :root[data-theme=nei-classic] .recipeActions button, :root[data-theme=nei-classic] .recipeActions a { border-color: #a8a8a8 #565656 #565656 #a8a8a8; color: #ffffff; background: #6f6f6f; border-radius: 0; }
+:root[data-theme=nei-classic] .recipe { box-shadow: 0 4px 24px rgba(0,0,0,.45); }
 :root[data-theme=nei-classic] .app,
 :root[data-theme=nei-classic] .atlasDialog,
 :root[data-theme=nei-classic] .atlasMenu { border: 2px solid; border-color: #ffffff #555555 #555555 #ffffff; border-radius: 0; }
@@ -95,7 +96,7 @@
 :root[data-theme=nei-classic] select,
 :root[data-theme=nei-classic] textarea { background: #000000; color: #ffffff; border: 1px solid #a0a0a0; border-radius: 0; }
 :root[data-theme=nei-classic] input::placeholder { color: #a0a0a0; }
-:root[data-theme=nei-classic] .slot { background: #8b8b8b; border: 2px solid; border-color: #373737 #ffffff #ffffff #373737; border-radius: 0; }
+:root[data-theme=nei-classic] .slot { background: transparent; border-color: transparent; }
 #atlasThemeDialog { width: min(540px, calc(100vw - 16px)); }
 .themeOptions { border: 0; padding: 0; margin: 0; min-width: 0; }
 .themeOptions legend { margin-bottom: 8px; color: var(--muted); font-size: 13px; }

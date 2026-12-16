@@ -38,6 +38,8 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
           app: picked(".app").backgroundColor,
           recipe: picked("#recipePage .recipe").backgroundColor,
           slot: picked("#recipePage .neiSlot").backgroundColor,
+          gridSlot: picked("#grid .slot").backgroundColor,
+          searchH: document.querySelector("#search").clientHeight,
           tip: getComputedStyle(document.getElementById("tip")).backgroundColor,
           buttonBg: picked("#toolMore").backgroundColor,
           buttonColor: picked("#toolMore").color,
@@ -49,6 +51,8 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
       expect(colors.app).toBe("rgb(35, 38, 46)");
       expect(colors.recipe).toBe("rgb(198, 198, 198)");
       expect(colors.slot).toBe("rgb(139, 139, 139)");
+      expect(colors.gridSlot).toBe("rgba(0, 0, 0, 0)");
+      expect(colors.searchH).toBeLessThanOrEqual(40);
       expect(colors.tip).toBe("rgb(16, 0, 16)");
       expect(colors.buttonBg).toBe("rgb(111, 111, 111)");
       expect(colors.buttonColor).toBe("rgb(255, 255, 255)");

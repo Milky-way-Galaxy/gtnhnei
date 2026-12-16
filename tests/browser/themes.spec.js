@@ -25,6 +25,23 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
     expect(await recipeRows()).toEqual(originalRows);
     expect(await page.evaluate(() => ({ state: window.GTNH_CALC.getState(), plan: window.GTNH_CALC.getPlan(), yaml: window.GTNH_CALC.exportYaml() }))).toEqual(original);
     await page.screenshot({ path: info.outputPath(`recipes-${id}.png`) });
+    if (id === "nei-classic") {
+      const colors = await page.evaluate(() => {
+        const picked = selector => getComputedStyle(document.querySelector(selector));
+        return {
+          panelVar: getComputedStyle(document.documentElement).getPropertyValue("--panel").trim(),
+          app: picked(".app").backgroundColor,
+          recipe: picked("#recipePage .recipe").backgroundColor,
+          slot: picked("#recipePage .neiSlot").backgroundColor,
+          tip: getComputedStyle(document.getElementById("tip")).backgroundColor
+        };
+      });
+      expect(colors.panelVar).toBe("#c6c6c6");
+      expect(colors.app).toBe("rgb(184, 184, 184)");
+      expect(colors.recipe).toBe("rgb(198, 198, 198)");
+      expect(colors.slot).toBe("rgb(139, 139, 139)");
+      expect(colors.tip).toBe("rgb(16, 0, 16)");
+    }
   }
   await page.reload(); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "nei-classic");

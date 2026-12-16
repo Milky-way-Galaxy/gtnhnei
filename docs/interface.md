@@ -28,13 +28,15 @@ fields and restores focus when dismissed.
 ## Themes
 
 More → Theme switches immediately between Graphite (the default neutral palette),
-Atlas Classic (the previous navy/teal colors), and NEI Classic (game-style gray
-recipe panels and beveled input/output slots). Each theme keeps the compact
+Atlas Classic (the previous navy/teal colors), and NEI Classic (the full
+inventory-gray NEI palette across the app). Each theme keeps the compact
 navigation and current controls. The choice is saved for this device across pack
 versions and offline reloads. If browser storage is unavailable, the dialog says
 that the selection lasts for this tab.
 
-NEI Classic is inspired by the game's inventory UI, rather than a complete
+NEI Classic applies the game's inventory/NEI palette across the whole app
+(#c6c6c6 panels, #8b8b8b slot wells, dark text, vanilla dark tooltip),
+sampled from the NEI recipebg/inventory textures, rather than a complete
 replica of every GTNH machine GUI. It uses the same verified item/fluid quantities,
 probabilities, slot positions and icon atlas as the other themes. Large crafting
 grids scroll locally, including 9×9 recipes. The palette is applied by a small

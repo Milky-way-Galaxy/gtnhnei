@@ -29,16 +29,19 @@ fields and restores focus when dismissed.
 
 More → Theme switches immediately between Graphite (the default neutral palette),
 Atlas Classic (the previous navy/teal colors), and NEI Classic (the default:
-the full Minecraft/NEI inventory look across the app). Each theme keeps the compact
+a dark NEI backdrop with light Minecraft inventory panels across the app).
+Each theme keeps the compact
 navigation and current controls. The choice is saved for this device across pack
 versions and offline reloads. If browser storage is unavailable, the dialog says
 that the selection lasts for this tab.
 
-NEI Classic (the default for first visits) applies Minecraft's GUI language
-across the whole app: #c6c6c6 beveled panels, #8b8b8b slot wells, stone
-buttons with white shadowed text, black text fields, and the vanilla dark
-tooltip, sampled from the NEI recipebg/inventory textures and the vanilla
-button palette, rather than a complete replica of every GTNH machine GUI.
+NEI Classic (the default for first visits) recreates the in-game NEI
+screen around the whole app: a dark dim backdrop like NEI over a dimmed
+world, light #c6c6c6 beveled recipe windows and panels, #8b8b8b slot wells,
+stone buttons with white shadowed text, black text fields, and the vanilla
+dark tooltip, sampled from the NEI recipebg/inventory textures and the
+vanilla button palette, rather than a complete replica of every GTNH
+machine GUI.
 It uses the same verified item/fluid quantities,
 probabilities, slot positions and icon atlas as the other themes. Large crafting
 grids scroll locally, including 9×9 recipes. The palette is applied by a small

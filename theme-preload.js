@@ -5,7 +5,7 @@
   const themes = Object.freeze([
     Object.freeze({ id: "graphite", label: "Graphite", description: "Charcoal panels and amber accents.", color: "#171819" }),
     Object.freeze({ id: "atlas-classic", label: "Atlas Classic", description: "The previous navy and teal colors.", color: "#0b1320" }),
-    Object.freeze({ id: "nei-classic", label: "NEI Classic", description: "Minecraft inventory grays, stone buttons and beveled slots across the whole app.", color: "#b8b8b8" })
+    Object.freeze({ id: "nei-classic", label: "NEI Classic", description: "Dark NEI backdrop, light inventory panels, stone buttons and beveled slots.", color: "#23262e" })
   ]);
   let selected = "nei-classic";
   try { const saved = localStorage.getItem(key); if (themes.some(theme => theme.id === saved)) selected = saved; } catch { /* Theme remains available for this tab. */ }

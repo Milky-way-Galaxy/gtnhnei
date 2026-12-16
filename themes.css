@@ -18,13 +18,32 @@
   --tooltip-line: #7389a1;
 }
 :root[data-theme=nei-classic] {
-  color-scheme: light;
-  scrollbar-color: #7d7d7d #c6c6c6;
-  --bg: #b8b8b8;
+  color-scheme: dark;
+  scrollbar-color: #7d7d7d #23262e;
+  --bg: #23262e;
   --panel: #c6c6c6;
   --panel2: #bebebe;
   --panel3: #8b8b8b;
   --panel4: #d3d3d3;
+  --text: #ececec;
+  --muted: #b4b7bb;
+  --line: #45484c;
+  --control-line: #a0a0a0;
+  --accent: #ffffa0;
+  --accent-soft: #ffffa022;
+  --good: #b0cfab;
+  --warn: #edc77f;
+  --danger: #f2aaa4;
+  --tooltip-bg: #100010;
+  --tooltip-line: #6a3df0;
+  --tooltip-text: #ffffff;
+  --tooltip-muted: #d8d8d8;
+}
+:root[data-theme=nei-classic] .atlasDialog,
+:root[data-theme=nei-classic] .atlasMenu,
+:root[data-theme=nei-classic] #gtnhCalcOverlay,
+:root[data-theme=nei-classic] #gtnhMatCalcOverlay,
+:root[data-theme=nei-classic] #seoIntro {
   --text: #1b1b1b;
   --muted: #454545;
   --line: #555555;
@@ -34,11 +53,10 @@
   --good: #234a26;
   --warn: #644200;
   --danger: #7a1d12;
-  --tooltip-bg: #100010;
-  --tooltip-line: #6a3df0;
-  --tooltip-text: #ffffff;
-  --tooltip-muted: #d8d8d8;
+  color: #1b1b1b;
 }
+:root[data-theme=nei-classic] .topbar,
+:root[data-theme=nei-classic] #gtnhToolStrip { background: #22262e; }
 :root[data-theme=nei-classic] .recipe {
   --bg: #b4b4b4;
   --panel: #c6c6c6;

@@ -41,17 +41,19 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
           tip: getComputedStyle(document.getElementById("tip")).backgroundColor,
           buttonBg: picked("#toolMore").backgroundColor,
           buttonColor: picked("#toolMore").color,
-          inputBg: picked("#search").backgroundColor
+          inputBg: picked("#search").backgroundColor,
+          dialogColor: getComputedStyle(document.querySelector(".atlasDialog")).color
         };
       });
       expect(colors.panelVar).toBe("#c6c6c6");
-      expect(colors.app).toBe("rgb(184, 184, 184)");
+      expect(colors.app).toBe("rgb(35, 38, 46)");
       expect(colors.recipe).toBe("rgb(198, 198, 198)");
       expect(colors.slot).toBe("rgb(139, 139, 139)");
       expect(colors.tip).toBe("rgb(16, 0, 16)");
       expect(colors.buttonBg).toBe("rgb(111, 111, 111)");
       expect(colors.buttonColor).toBe("rgb(255, 255, 255)");
       expect(colors.inputBg).toBe("rgb(0, 0, 0)");
+      expect(colors.dialogColor).toBe("rgb(27, 27, 27)");
     }
   }
   await page.reload(); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();

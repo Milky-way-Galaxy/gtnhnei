@@ -28,9 +28,9 @@ See [the interface guide](docs/interface.md) and
 [calculator guide](docs/unified-calculator.md) for details.
 
 Choose **Graphite** for the neutral palette, **Atlas Classic** for the previous
-navy/teal colors, or **NEI Classic** (the default) for the full
-Minecraft/NEI inventory look across the app. Theme choices are saved on
-this device and work offline.
+navy/teal colors, or **NEI Classic** (the default) for the dark NEI
+backdrop with light Minecraft inventory panels across the app. Theme
+choices are saved on this device and work offline.
 
 ## Features
 

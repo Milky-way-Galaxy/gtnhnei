@@ -48,9 +48,28 @@
 :root[data-theme=nei-classic] body { font-family: "Minecraftia NEI", ui-monospace, "Courier New", monospace; }
 :root[data-theme=nei-classic] .atlasDialog,
 :root[data-theme=nei-classic] .atlasMenu,
-:root[data-theme=nei-classic] #gtnhCalcOverlay,
-:root[data-theme=nei-classic] #gtnhMatCalcOverlay,
-:root[data-theme=nei-classic] #seoIntro {
+:root[data-theme=nei-classic] #seoIntro,
+:root[data-theme=nei-classic] #breadcrumb,
+:root[data-theme=nei-classic] .bootBox,
+:root[data-theme=nei-classic] #versionCompareDialog,
+:root[data-theme=nei-classic] .gtfbOverlay,
+:root[data-theme=nei-classic] .gtfbOverlay .gtfbVoteBadge,
+:root[data-theme=nei-classic] .gtfbOverlay .gtfbVoteLink,
+:root[data-theme=nei-classic] .gtfbOverlay .gtfbLabel,
+:root[data-theme=nei-classic] .gtfbToast,
+:root[data-theme=nei-classic] #atlasNotice,
+:root[data-theme=nei-classic] .gtnhSmallHint,
+:root[data-theme=nei-classic] .empty,
+:root[data-theme=nei-classic] .loadMore,
+:root[data-theme=nei-classic] #sharedPlanBanner,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhCalcHead,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhCalcTabs,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .calculatorActions,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhCalcActions button,
+:root[data-theme=nei-classic] #gtnhCalcOverlay #calculatorChooseGood,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .plannerBalanceNotice:not([data-balance-status=blocked]),
+:root[data-theme=nei-classic] #gtnhCalcOverlay .plannerResultNav button:hover,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhFlowBrowserBox {
   --text: #1b1b1b;
   --muted: #454545;
   --line: #555555;
@@ -60,8 +79,42 @@
   --good: #234a26;
   --warn: #644200;
   --danger: #7a1d12;
-  color: #1b1b1b;
+  --atlas-surface: var(--panel);
+  --atlas-surface-raised: var(--panel2);
+  --atlas-border: var(--line);
+  --atlas-muted: var(--muted);
+  --atlas-accent: var(--accent);
 }
+:root[data-theme=nei-classic] .bootBox,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhCalcHead,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .plannerBalanceNotice:not([data-balance-status=blocked]) { color: var(--text); }
+/* Dark islands nested in light surfaces retain NEI's pale text tokens. */
+:root[data-theme=nei-classic] .atlasMenu button,
+:root[data-theme=nei-classic] .atlasDialog .pickerGood,
+:root[data-theme=nei-classic] .atlasDialog #librarySearchResults button,
+:root[data-theme=nei-classic] #breadcrumb #planCurrentItem,
+:root[data-theme=nei-classic] .gtfbOverlay .gtfbPreview,
+:root[data-theme=nei-classic] .gtfbOverlay .gtfbReport,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhFlowBrowserBadge,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhFlowBrowserViewer,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhFlowBrowserDetails pre,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhFlowBrowserError {
+  --text: #ececec;
+  --muted: #d8d8d8;
+  --line: #45484c;
+  --control-line: #a0a0a0;
+  --accent: #ffffa0;
+  --accent-soft: #ffffa022;
+  --good: #b0cfab;
+  --warn: #edc77f;
+  --danger: #f2aaa4;
+  --atlas-border: var(--line);
+  --atlas-muted: var(--muted);
+  --atlas-accent: var(--accent);
+}
+:root[data-theme=nei-classic] .gtfbOverlay .gtfbReport,
+:root[data-theme=nei-classic] #gtnhCalcOverlay .gtnhFlowBrowserViewer { color: var(--text); }
+:root[data-theme=nei-classic] #gtnhCalcOverlay .calculatorActions #calcBuild { --accent: #ffffa0; }
 :root[data-theme=nei-classic] .topbar,
 :root[data-theme=nei-classic] #gtnhToolStrip { background: #2b3038; }
 :root[data-theme=nei-classic] .recipe {
@@ -75,11 +128,15 @@
   --line: #888;
   --control-line: #5c5c5c;
   --accent: #3f3f3f;
+  --accent-soft: #00000014;
   --good: #234a26;
   --warn: #644200;
-  --atlas-surface: #c6c6c6;
-  --atlas-muted: #454545;
-  --atlas-border: #888;
+  --danger: #7a1d12;
+  --atlas-surface: var(--panel);
+  --atlas-surface-raised: var(--panel2);
+  --atlas-border: var(--line);
+  --atlas-muted: var(--muted);
+  --atlas-accent: var(--accent);
   background: #c6c6c6;
   color: #1b1b1b;
   border: 2px solid;
@@ -87,7 +144,7 @@
   border-radius: 0;
 }
 :root[data-theme=nei-classic] .recipe .neiSlot { border: 2px solid; border-color: #373737 #fff #fff #373737; border-radius: 0; background: #8b8b8b; }
-:root[data-theme=nei-classic] .recipe .neiArrow { color: #555; text-shadow: 1px 1px #eee; }
+:root[data-theme=nei-classic] .recipe .neiArrow { color: #555; text-shadow: none; }
 :root[data-theme=nei-classic] .recipe .badge { background: #d3d3d3; border-color: #8a8a8a; border-radius: 0; }
 :root[data-theme=nei-classic] .recipeDetails { background: transparent; }
 :root[data-theme=nei-classic] .recipeActions button, :root[data-theme=nei-classic] .recipeActions a { border-color: #a8a8a8 #565656 #565656 #a8a8a8; color: #ffffff; background: #6f6f6f; border-radius: 0; }
@@ -96,14 +153,45 @@
 :root[data-theme=nei-classic] .atlasDialog,
 :root[data-theme=nei-classic] .atlasMenu { border: 2px solid; border-color: #ffffff #555555 #555555 #ffffff; border-radius: 0; }
 :root[data-theme=nei-classic] button { background: #6f6f6f; color: #ffffff; text-shadow: none; border: 2px solid; border-color: #a8a8a8 #565656 #565656 #a8a8a8; border-radius: 0; }
-:root[data-theme=nei-classic] button:not(:disabled):hover { background: #7d7d7d; color: #ffffa0; }
+:root[data-theme=nei-classic] button:not(:disabled):hover { background: #6f6f6f; color: #ffffa0; }
 :root[data-theme=nei-classic] button:disabled { opacity: .8; }
+:root[data-theme=nei-classic] .atlasMenu button small,
+:root[data-theme=nei-classic] .atlasDialog .pickerGood small,
+:root[data-theme=nei-classic] .atlasDialog #librarySearchResults button small { --muted: #ffffff; --atlas-muted: #ffffff; }
 :root[data-theme=nei-classic] button[aria-pressed=true] { background: #565656; color: #ffffa0; border-color: #2b2b2b #a8a8a8 #a8a8a8 #2b2b2b; }
 :root[data-theme=nei-classic] #breadcrumb button[aria-pressed=true] { background: #565656; color: #ffffa0; }
 :root[data-theme=nei-classic] input,
 :root[data-theme=nei-classic] select,
 :root[data-theme=nei-classic] textarea { background: #000000; color: #ffffff; border: 1px solid #a0a0a0; border-radius: 0; }
 :root[data-theme=nei-classic] input::placeholder { color: #a0a0a0; }
+:root[data-theme=nei-classic] .gtnhCalcField textarea,
+:root[data-theme=nei-classic] #gtnhCalcOverlay #calcCodeOut,
+:root[data-theme=nei-classic] .gtfbPreview { font-family: "Minecraftia NEI", ui-monospace, "Courier New", monospace; }
+/* GTNH NEI SearchField/FormattedTextField: a 20px black field with a gray
+   frame, mapped at the same 2x scale as Atlas's 32px item icons. Yellow is
+   reserved for NEI's separate inventory-highlight mode, not focus or text. */
+:root[data-theme=nei-classic] .topbar #search {
+  appearance: none;
+  height: 40px;
+  padding: 0 10px;
+  border: 2px solid #a0a0a0;
+  border-radius: 0;
+  outline: none;
+  background: #000000;
+  color: #909090;
+  caret-color: #d0d0d0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+  text-shadow: 2px 2px 0 #242424;
+}
+:root[data-theme=nei-classic] .topbar #search:focus { border-color: #a0a0a0; color: #e0e0e0; text-shadow: 2px 2px 0 #383838; }
+/* NEI's #303030 placeholder is only 1.59:1 on black. Keep its empty/blurred
+   visibility behavior, but use the readable unfocused-text gray instead. */
+:root[data-theme=nei-classic] .topbar #search::placeholder { color: #909090; opacity: 1; text-shadow: 2px 2px 0 #242424; }
+:root[data-theme=nei-classic] .topbar #search:focus::placeholder { color: transparent; text-shadow: none; }
+:root[data-theme=nei-classic] .topbar #search::-webkit-search-cancel-button { appearance: none; }
 :root[data-theme=nei-classic] .slot { background: transparent; border-color: transparent; }
 #atlasThemeDialog { width: min(540px, calc(100vw - 16px)); }
 .themeOptions { border: 0; padding: 0; margin: 0; min-width: 0; }

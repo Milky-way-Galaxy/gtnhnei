@@ -51,7 +51,8 @@ test("NEI search matches the real gray-framed inventory field without changing s
   expect(initial.placeholderOpacity).toBe("1");
   expect((await measureTextContrast(search, "::placeholder")).ratio).toBeGreaterThanOrEqual(4.5);
   expect(initial.slot.width).toBe(initial.slot.height);
-  expect(initial.slot.width).toBe(info.project.name === "mobile" ? 44 : 38);
+  const expectedSlotSize = await page.evaluate(() => matchMedia("(max-width: 700px)").matches ? 44 : 38);
+  expect(initial.slot.width).toBe(expectedSlotSize);
 
   await search.focus();
   const focused = await search.evaluate(input => ({

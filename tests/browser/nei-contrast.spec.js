@@ -108,13 +108,17 @@ test("NEI feedback, comparison dialog, feedback toast and empty results stay rea
 });
 
 test("NEI boot loader has readable title and progress text before the database arrives", async ({ page }) => {
+  let releaseDatabase;
+  const databaseGate = new Promise(resolve => { releaseDatabase = resolve; });
   await page.route(/\/data\/gtnh-2\.8\.0\/data\.bin(?:\?|$)/, async route => {
-    await new Promise(resolve => setTimeout(resolve, 2500));
+    await databaseGate;
     await route.continue();
   });
-  await page.goto("./");
+  const navigation = page.goto("./");
   await expect(page.locator("#bootLoader")).toBeVisible();
   await readable(page.locator("#bootLoader .bootTitle"));
   await readable(page.locator("#bootLoader .bootMsg"));
+  releaseDatabase();
+  await navigation;
   await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
 });

@@ -52,9 +52,11 @@ export class SearchQuery {
         this.indexBits[element] |= bit;
     }
     Match(text) {
-        if (text === null)
+        return this.MatchLower(text === null ? null : text.toLowerCase());
+    }
+    MatchLower(textLower) {
+        if (textLower === null)
             return false;
-        var textLower = text.toLowerCase();
         for (var i = 0; i < this.words.length; i++) {
             if (!textLower.includes(this.words[i]))
                 return false;

@@ -40,7 +40,7 @@ export async function loadDatasetSelection() {
       const url = new URL(location.href); url.searchParams.set("dataset", id); location.assign(url);
     }
   };
-  document.documentElement.style.setProperty("--atlas-image", `url("${dataset.atlasUrl}?sha=${dataset.atlasSha256}")`);
+  if (!dataset.atlasTiles) document.documentElement.style.setProperty("--atlas-image", `url("${dataset.atlasUrl}?sha=${dataset.atlasSha256}")`);
   window.dispatchEvent(new Event("gtnh-dataset-selected"));
   return dataset;
 }

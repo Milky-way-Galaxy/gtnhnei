@@ -71,6 +71,7 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
   await expect(page.locator("html")).toHaveAttribute("data-theme", "nei-classic");
   await page.locator("#toolCalc").click(); await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   expect(await page.evaluate(() => window.GTNH_CALC.getState())).toEqual(original.state);
+  await page.locator("#gtnhCalcClose").click();
   await page.locator("#toolCalc").click(); await page.locator("#calcBuild").click();
   expect(await page.evaluate(() => window.GTNH_CALC.getPlan().knownEnergy)).toBe(600);
 });

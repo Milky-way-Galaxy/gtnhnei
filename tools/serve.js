@@ -12,7 +12,8 @@ createServer(async (req, res) => {
     // Exercise the same repository subpath used by GitHub Pages.
     const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
     if (!pathname.startsWith("/gtnhnei/")) { res.writeHead(404).end(); return; }
-    const path = resolve(root, pathname.slice("/gtnhnei/".length) || "index.html");
+    const relative = pathname.slice("/gtnhnei/".length) || "index.html";
+    const path = resolve(root, relative.endsWith("/") ? relative + "index.html" : relative);
     if (!path.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     const body = await readFile(path);
     res.writeHead(200, { "Content-Type": mime[extname(path)] || "application/octet-stream", "Content-Length": body.length });

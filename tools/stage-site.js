@@ -2,6 +2,7 @@ import { readFile, mkdir, rm, copyFile, readdir, lstat, writeFile } from "node:f
 import { resolve, dirname, posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import { SHELL_FILES, BUILD_ID } from "../offline-manifest.js";
+import { prerenderItems } from "./prerender-items.js";
 const root = resolve(import.meta.dirname, "..");
 export async function stageSite() {
   const target = resolve(root, "_site"), files = new Set([...SHELL_FILES, "service-worker.js", "offline-manifest.js", "robots.txt", "sitemap.xml", "sitemap_index.xml", "sitemap.txt", "feedback-status.json", "README.md", "assets/og-atlas.png", "assets/fonts/Minecraftia.woff2"]);
@@ -38,10 +39,15 @@ export async function stageSite() {
     } else await copyFile(source, output);
     bytes += stat.size;
   }
-  const lastmod = new Date().toISOString().slice(0, 10);
-  await writeFile(resolve(target, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://milky-way-galaxy.github.io/gtnhnei/</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>\n</urlset>\n`);
+  const lastmod = new Date().toISOString().slice(0, 10), siteOrigin = "https://milky-way-galaxy.github.io/gtnhnei/";
+  const prerendered = await prerenderItems({ root, target, manifest, lastmod, siteOrigin });
+  const sitemapUrls = [siteOrigin, ...prerendered.urls];
+  await writeFile(resolve(target, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map(loc => `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  await writeFile(resolve(target, "sitemap.txt"), sitemapUrls.join("\n") + "\n");
+  await writeFile(resolve(target, "sitemap_index.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${siteOrigin}sitemap.xml</loc><lastmod>${lastmod}</lastmod></sitemap>\n</sitemapindex>\n`);
   await writeFile(resolve(target, ".nojekyll"), "");
-  console.log(`Staged ${files.size} public assets (${(bytes / 1000000).toFixed(1)} MB). Tests, dependencies and workspace files excluded.`);
-  return { target, files: [...files], bytes };
+  const totalBytes = bytes + prerendered.bytes, totalFiles = files.size + prerendered.files.length;
+  console.log(`Staged ${totalFiles} public assets (${(totalBytes / 1000000).toFixed(1)} MB), including ${prerendered.goodsCount} indexed goods and ${prerendered.snapshotCount} recipe snapshots. Tests, dependencies and workspace files excluded.`);
+  return { target, files: [...files, ...prerendered.files], bytes: totalBytes, prerendered };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) await stageSite();

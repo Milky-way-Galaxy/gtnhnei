@@ -2,9 +2,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve, posix } from "node:path";
 const root = resolve(import.meta.dirname, "..");
-// Follow the application's module graph. Include local assets requested by the
-// Python worker/easter egg explicitly; do not cache dev tools or recipe atlases.
-const queue = ["index.html", "favicon.svg", "data/manifest.json", "data/supplemental/gtnh-2.8.0.json", "data/supplemental/gtnh-2.9.0.json", "gtnhflow-pyodide-worker.js", "vendor/gtnh-flow-browser.zip", "assets/easter/luna.png"], seen = new Set();
+// Follow the application's module graph. Include the Python worker/easter egg
+// and lazily injected feedback assets explicitly; do not cache dev tools or
+// recipe atlases.
+const queue = ["index.html", "favicon.svg", "data/manifest.json", "data/supplemental/gtnh-2.8.0.json", "data/supplemental/gtnh-2.9.0.json", "gtnhflow-pyodide-worker.js", "vendor/gtnh-flow-browser.zip", "assets/easter/luna.png", "feedback-hub.js", "feedback-hub.css"], seen = new Set();
 while (queue.length) {
   const file = queue.shift(); if (seen.has(file)) continue; seen.add(file);
   const content = await readFile(resolve(root, file), "utf8");

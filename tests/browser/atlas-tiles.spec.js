@@ -4,8 +4,12 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorag
 test("icons render from lazy atlas tiles with in-tile offsets, never the full sprite", async ({ page }) => {
   const errors = [];
   const atlasRequests = [];
+  const tileRequests = [];
   page.on("pageerror", error => errors.push(error.message));
-  page.on("request", request => { if (request.url().includes("/data/gtnh-2.9.0/atlas.webp")) atlasRequests.push(request.url()); });
+  page.on("request", request => {
+    if (request.url().includes("/data/gtnh-2.9.0/atlas.webp")) atlasRequests.push(request.url());
+    if (request.url().includes("/tile-")) tileRequests.push(request.url());
+  });
   await page.goto("./?dataset=gtnh-2.9.0");
   await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
   const info = await page.evaluate(async () => {
@@ -35,5 +39,6 @@ test("icons render from lazy atlas tiles with in-tile offsets, never the full sp
   expect(info.width).toBe(1024);
   expect(info.height).toBe(1024);
   expect(atlasRequests).toEqual([]);
+  await expect.poll(() => tileRequests.length, { timeout: 15000 }).toBeGreaterThan(5);
   expect(errors).toEqual([]);
 });

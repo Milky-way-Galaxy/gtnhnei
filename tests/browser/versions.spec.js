@@ -24,7 +24,7 @@ test("the real 2.9 dataset switches with its own atlas and calculator state, pre
   await switchTo(page,"2.9.0");
   await expect(page.locator("#toolDb")).toContainText("2.9.0");
   expect(await page.evaluate(()=>({dataset:window.GTNH_CATALOG.dataset.id,format:window.GTNH_CATALOG.repository.dataVersion,items:window.GTNH_CATALOG.repository.items.length,recipes:window.GTNH_CATALOG.repository.recipes.length}))).toEqual({dataset:"gtnh-2.9.0",format:7,items:50811,recipes:221760});
-  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--atlas-image"))).toContain("data/gtnh-2.9.0/atlas.webp");
+  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue("--atlas-image"))).not.toContain("atlas.webp");
   await page.locator("#toolCalc").click();expect(await page.locator("#calcTarget").inputValue()).toBe("");await page.locator("#gtnhCalcClose").click();
   await build(page,route29,"3000");expect(await page.evaluate(()=>window.GTNH_CALC.getPlan().knownEnergy)).toBe(57600);
   const json=await exportJson(page);expect(JSON.parse(json).dataset.id).toBe("gtnh-2.9.0");

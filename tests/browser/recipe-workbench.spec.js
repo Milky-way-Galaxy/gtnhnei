@@ -31,6 +31,7 @@ test("a real chosen recipe starts an exact plan and the previous factory draft s
     const { serializePlan } = await import(window.GTNH_MODULE_URL("./planner-state.js"));
     window.GTNH_CALC.import(serializePlan(state,window.GTNH_CATALOG.dataset)); return window.GTNH_CALC.getState();
   }, {iron,epi});
+  await page.locator("#gtnhCalcClose").click();
   await page.locator(`[data-plan-recipe="${route}"]`).click();
   await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   expect(await page.evaluate(id=>window.GTNH_CALC.getState().routeChoices[id],epi)).toBe(route);

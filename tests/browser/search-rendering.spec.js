@@ -36,15 +36,14 @@ test.describe("delegated touch controls", () => {
     await page.locator("#search").fill("i:minecraft:iron_ingot:0");
     const slot = page.locator("#grid .slot").first();
     await expect(slot).toBeVisible();
-    for (let tap = 0; tap < 2; tap++) {
-      await slot.evaluate(element => {
-        const rect = element.getBoundingClientRect();
-        const touch = new Touch({ identifier: 1, target: element, clientX: rect.left + 8, clientY: rect.top + 8 });
+    await slot.evaluate(element => {
+      const rect = element.getBoundingClientRect();
+      for (let tap = 0; tap < 2; tap++) {
+        const touch = new Touch({ identifier: tap + 1, target: element, clientX: rect.left + 8, clientY: rect.top + 8 });
         element.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, cancelable: true, touches: [touch], changedTouches: [touch] }));
         element.dispatchEvent(new TouchEvent("touchend", { bubbles: true, cancelable: true, touches: [], changedTouches: [touch] }));
-      });
-      await page.waitForTimeout(60);
-    }
+      }
+    });
     await expect(page.locator("#status")).toContainText("Usage: Iron Ingot");
   });
 });

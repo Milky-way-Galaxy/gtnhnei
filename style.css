@@ -46,7 +46,7 @@ summary { cursor: pointer; }
 .tab { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-height: 44px; padding: 4px 10px 4px 6px; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 12px; font-weight: 500; max-width: 240px; }
 .tab.active { border-color: var(--accent); background: var(--accent-soft); color: #f2d9a7; }
 .tab span:not(.tabIcon) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.icon, .tabIcon { display: block; width: 32px; height: 32px; background-image: var(--atlas-image, url("data/atlas.webp")); background-repeat: no-repeat; image-rendering: pixelated; flex: 0 0 32px; }
+.icon, .tabIcon { display: block; width: 32px; height: 32px; background-image: var(--atlas-image, none); background-repeat: no-repeat; image-rendering: pixelated; flex: 0 0 32px; }
 #main { flex: 1; min-height: 0; overflow: hidden; }
 #grid { width: 100%; height: 100%; padding: 6px; display: grid; grid-template-columns: repeat(auto-fill, 38px); gap: 4px; align-content: start; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
 .slot { width: 38px; height: 38px; min-height: 0; padding: 0; background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; display: flex; align-items: center; justify-content: center; touch-action: manipulation; user-select: none; -webkit-touch-callout: none; }

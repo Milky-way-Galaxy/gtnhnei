@@ -6,6 +6,7 @@ import { getPreference, setPreference } from "./preferences.js";
 import { createPopupMenu } from "./popup-menu.js";
 import { installIntro, openAtlasIntro } from "./seo-intro-close.js";
 import { openThemePicker } from "./theme-ui.js";
+import { openCalculator } from "./calculator-loader.js";
 
 let help;
 function populateVersions(body, menu) {
@@ -65,7 +66,7 @@ function install() {
   };
   window.addEventListener("atlas-theme-changed", updateTheme); updateTheme();
   installIntro();
-  document.getElementById("toolCalc").addEventListener("click", () => { if (window.GTNH_CALC) window.GTNH_CALC.open(); else notify("Planner is loading."); });
+  document.getElementById("toolCalc").addEventListener("click", () => { void openCalculator(); });
   document.getElementById("toolFav").addEventListener("click", () => openItemLibrary());
   const updateDataset = () => {
     const dataset = window.GTNH_DATASETS?.active;

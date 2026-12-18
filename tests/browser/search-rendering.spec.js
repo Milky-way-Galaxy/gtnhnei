@@ -35,7 +35,8 @@ test.describe("delegated touch controls", () => {
     await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
     await page.locator("#search").fill("i:minecraft:iron_ingot:0");
     const slot = page.locator("#grid .slot").first();
-    await expect(slot).toBeVisible();
+    await expect(page.locator("#grid .slot")).toHaveCount(1);
+    await expect(slot).toHaveAttribute("data-goods-id", "i:minecraft:iron_ingot:0");
     await slot.evaluate(element => {
       const rect = element.getBoundingClientRect();
       for (let tap = 0; tap < 2; tap++) {

@@ -20,6 +20,7 @@ test("themes switch real recipe surfaces without changing quantities, plans or e
   const recipeRows = () => page.locator("#recipePage .recipe").evaluateAll(cards => cards.map(card => ({ id: card.dataset.recipeId, amounts: [...card.querySelectorAll(".neiAmount")].map(el => el.textContent) })));
   const originalRows = await recipeRows();
   await page.locator("#planCurrentItem").click();
+  await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   const original = await page.evaluate(() => ({ state: window.GTNH_CALC.getState(), plan: window.GTNH_CALC.getPlan(), yaml: window.GTNH_CALC.exportYaml() }));
   await page.locator("#gtnhCalcClose").click();
   for (const [id, name] of [["graphite", "Graphite"], ["atlas-classic", "Atlas Classic"], ["nei-classic", "NEI Classic"]]) {
@@ -101,5 +102,5 @@ test("downloaded app themes work offline and keyboard selection stays in the the
   await expect(dialog.getByRole("radio", { name: "NEI Classic", exact: true })).toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "nei-classic");
   await page.keyboard.press("Escape"); await expect(page.locator("#toolMore")).toBeFocused();
-  await page.locator("#planCurrentItem").click(); expect(await page.evaluate(() => window.GTNH_CALC.getPlan().knownEnergy)).toBe(600);
+  await page.locator("#planCurrentItem").click(); await expect(page.locator("#gtnhCalcOverlay")).toBeVisible(); expect(await page.evaluate(() => window.GTNH_CALC.getPlan().knownEnergy)).toBe(600);
 });

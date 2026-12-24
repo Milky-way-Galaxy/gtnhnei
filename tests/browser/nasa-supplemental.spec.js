@@ -3,7 +3,8 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorag
 
 for (const [dataset, goodId, recipeId] of [
   ["gtnh-2.9.0", "i:GalacticraftCore:item.spaceship:1", "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m1"],
-  ["gtnh-2.8.0", "i:GalacticraftCore:item.spaceship:3", "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m3"]
+  ["gtnh-2.8.0", "i:GalacticraftCore:item.spaceship:3", "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m3"],
+  ["gtnh-2.7.4", "i:GalacticraftCore:item.spaceship:1", "r:gtnh-atlas-supp:nasa-workbench:gs-t1-rocket-m1"]
 ]) {
   test(`${dataset} NASA Workbench supplemental recipe renders as a slot list`, async ({ page }) => {
     const errors = [];

@@ -9,7 +9,7 @@ class ResponsiveRepository extends Repository {
 }
 export async function loadRepository(buffer, { onProgress = () => {}, yieldControl = yieldToBrowser, signal, publish = true } = {}) {
   const repository = new ResponsiveRepository(buffer);
-  const total = repository.pendingMaps.reduce((sum, rows) => sum + rows.length, 0) + repository.pendingRemap.length;
+  const total = repository.pendingMaps.reduce((sum, rows) => sum + rows.length, 0) + (repository.pendingRemap?.length || 0);
   let completed = 0;
   for (const rows of repository.pendingMaps) {
     for (let offset = 0; offset < rows.length; offset += 4000) {
@@ -20,7 +20,7 @@ export async function loadRepository(buffer, { onProgress = () => {}, yieldContr
       await yieldControl();
     }
   }
-  const remap = repository.pendingRemap;
+  const remap = repository.pendingRemap || [];
   for (let offset = 0; offset < remap.length; offset += 4000) {
     signal?.throwIfAborted();
     Repository.prototype.FillRecipesRemap.call(repository, remap.subarray(offset, offset + 4000));

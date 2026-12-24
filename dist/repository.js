@@ -4,7 +4,7 @@ const charCodeRecipe = "r".charCodeAt(0);
 // Maintained parser for the pinned format-5 and format-7 exports. The layouts
 // share recipe/object fields; format 7 stores tooltip lines as string slices.
 // See docs/datasets.md and the independent upstream parser contract test.
-export const SUPPORTED_DATA_VERSIONS = Object.freeze([5, 7]);
+export const SUPPORTED_DATA_VERSIONS = Object.freeze([3, 5, 7]);
 export class Repository {
     constructor(data) {
         this.objects = {};
@@ -26,8 +26,10 @@ export class Repository {
         this.FillObjectPositionMap(this.fluids);
         this.FillObjectPositionMap(this.oreDicts);
         this.FillObjectPositionMap(this.recipes);
-        let remap = this.ReadSlice(this.elements[7]);
-        this.FillRecipesRemap(remap);
+        if (this.dataVersion !== 3) {
+            let remap = this.ReadSlice(this.elements[7]);
+            this.FillRecipesRemap(remap);
+        }
     }
     static load(data) {
         const repository = new Repository(data);
@@ -231,9 +233,30 @@ class GtRecipe extends MemMappedObject {
     get durationMinutes() { return this.GetInt(1) / (20 * 60); }
     get amperage() { return this.GetInt(2); }
     get voltageTier() { return this.GetInt(3); }
-    get metadata() { return this.GetArray(4, GtRecipeMetadata); }
-    get circuitConflicts() { return this.GetInt(5); }
-    get specialValue() { return this.GetInt(6); }
+    get metadata() {
+        if (this.repository.dataVersion === 3) {
+            if (this._v3Metadata === undefined) {
+                const flags = this.GetInt(4), entries = [];
+                if (flags & 1) entries.push({ key: "cleanroom", value: 1 });
+                if (flags & 2) entries.push({ key: "low_gravity", value: 1 });
+                const heat = this._v3Heat();
+                if (heat !== null) entries.push({ key: "coil_heat", value: heat });
+                this._v3Metadata = entries;
+            }
+            return this._v3Metadata;
+        }
+        return this.GetArray(4, GtRecipeMetadata);
+    }
+    get additionalInfo() { return this.repository.dataVersion === 3 ? this.GetString(5) : undefined; }
+    _v3Heat() {
+        if (this._v3HeatValue === undefined) {
+            const match = /^Heat capacity: ([\d,]+)K/.exec(this.GetString(5) || "");
+            this._v3HeatValue = match ? Number.parseInt(match[1].replaceAll(",", ""), 10) : null;
+        }
+        return this._v3HeatValue;
+    }
+    get circuitConflicts() { return this.repository.dataVersion === 3 ? 0 : this.GetInt(5); }
+    get specialValue() { return this.repository.dataVersion === 3 ? (this._v3Heat() ?? 0) : this.GetInt(6); }
     MetadataByKey(key, defaultValue = 0) {
         for (const metadata of this.metadata) {
             if (metadata.key === key) {

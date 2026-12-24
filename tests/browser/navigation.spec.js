@@ -36,6 +36,7 @@ test("version dropdown is anchored, marks the active dataset and supports keyboa
   const anchor = await trigger.boundingBox(), dropdown = await menu.boundingBox();
   expect(dropdown.y).toBeGreaterThanOrEqual(anchor.y + anchor.height);
   expect(dropdown.y + dropdown.height).toBeLessThanOrEqual(page.viewportSize().height);
+  await page.keyboard.press("ArrowDown"); await expect(menu.getByRole("menuitemradio", { name: /2.7.4/ })).toBeFocused();
   await page.keyboard.press("ArrowDown"); await expect(menu.getByRole("menuitemradio", { name: /2.9.0/ })).toBeFocused();
   await page.keyboard.press("Escape"); await expect(menu).toBeHidden(); await expect(trigger).toBeFocused();
   await page.keyboard.press("ArrowDown"); await page.keyboard.press("Tab");

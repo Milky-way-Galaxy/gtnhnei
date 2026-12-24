@@ -64,6 +64,72 @@ test("long version lists scroll inside short viewports without exposing unverifi
   }
 });
 
+test("feedback loads once on demand, opens styled and reopens without more asset requests", async ({ page }) => {
+  const requests = [];
+  page.on("request", request => { if (/feedback-hub\.(?:js|css)/.test(request.url())) requests.push(request.url()); });
+  await page.reload(); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
+  expect(requests).toEqual([]);
+  expect(await page.evaluate(() => window.GTNH_FEEDBACK)).toBeUndefined();
+  await expect(page.locator("#gtfbOverlay")).toHaveCount(0);
+  await page.locator("#toolMore").click(); await page.locator("#gtfbOpen").click();
+  await expect(page.locator("#gtfbOverlay")).toBeVisible();
+  await expect(page.locator("#gtfbOverlay")).toHaveCSS("position", "fixed");
+  expect(requests.filter(url => url.includes("feedback-hub.js")).length).toBe(1);
+  expect(requests.filter(url => url.includes("feedback-hub.css")).length).toBe(1);
+  await page.keyboard.press("Escape"); await expect(page.locator("#gtfbOverlay")).toBeHidden();
+  await page.locator("#toolMore").click(); await page.locator("#gtfbOpen").click();
+  await expect(page.locator("#gtfbOverlay")).toBeVisible();
+  expect(requests.filter(url => url.includes("feedback-hub.js")).length).toBe(1);
+  expect(requests.filter(url => url.includes("feedback-hub.css")).length).toBe(1);
+});
+
+test("delayed feedback double clicks share one module, stylesheet and open operation", async ({ page }) => {
+  const errors = [], requests = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => { if (/feedback-hub\.(?:js|css)/.test(request.url())) requests.push(request.url()); });
+  let releaseModule;
+  const gate = new Promise(resolve => { releaseModule = resolve; });
+  let delayFirst = true;
+  await page.route(/\/feedback-hub\.js(?:\?|$)/, async route => {
+    if (delayFirst) { delayFirst = false; await gate; }
+    await route.continue();
+  });
+  await page.locator("#toolMore").click();
+  await page.locator("#gtfbOpen").evaluate(button => { button.click(); button.click(); });
+  await expect.poll(() => requests.filter(url => url.includes("feedback-hub.js")).length).toBe(1);
+  expect(requests.filter(url => url.includes("feedback-hub.css")).length).toBe(1);
+  await expect(page.locator("#gtfbOverlay")).toHaveCount(0);
+  releaseModule();
+  await expect(page.locator("#gtfbOverlay")).toBeVisible();
+  await expect(page.locator("#gtfbOverlay")).toHaveCSS("position", "fixed");
+  expect(requests.filter(url => url.includes("feedback-hub.js")).length).toBe(1);
+  expect(requests.filter(url => url.includes("feedback-hub.css")).length).toBe(1);
+  expect(errors).toEqual([]);
+});
+
+for (const kind of ["js", "css"]) test(`feedback ${kind} failure retries only the failed asset`, async ({ page }) => {
+  const errors = [], requests = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => { if (/feedback-hub\.(?:js|css)/.test(request.url())) requests.push(request.url()); });
+  let failed = false;
+  await page.route(new RegExp(`\\/feedback-hub\\.${kind}(?:\\?|$)`), async route => {
+    if (!failed) { failed = true; await route.fulfill({ status: 503, contentType: "text/plain", body: "temporary test failure" }); }
+    else await route.continue();
+  });
+  await page.locator("#toolMore").click(); await page.locator("#gtfbOpen").click();
+  await expect(page.locator("#atlasNotice")).toContainText("Feedback could not load. Check your connection and try again.");
+  await expect(page.locator("#gtfbOverlay")).not.toBeVisible();
+  await page.locator("#toolMore").click(); await page.locator("#gtfbOpen").click();
+  await expect(page.locator("#gtfbOverlay")).toBeVisible();
+  await expect(page.locator("#gtfbOverlay")).toHaveCSS("position", "fixed");
+  const selected = requests.filter(url => url.includes(`feedback-hub.${kind}`));
+  const other = requests.filter(url => !url.includes(`feedback-hub.${kind}`));
+  expect(selected.length).toBe(2);
+  expect(other.length).toBe(1);
+  if (kind === "js") expect(new Set(selected).size).toBe(2);
+  expect(errors).toEqual([]);
+});
+
 test("Feedback uses a named modal, labelled fields and restores toolbar focus", async ({ page }) => {
   await page.locator("#toolMore").click(); await page.locator("#gtfbOpen").click();
   const dialog = page.getByRole("dialog", { name: "Feedback", exact: true });

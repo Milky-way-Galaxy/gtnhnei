@@ -3,6 +3,7 @@ const target="f:gregtech:liquid_epichlorhydrin", recipe="r~7CR1mklsMhyejhfODug_Q
 test.beforeEach(async ({page})=>{
  await page.addInitScript(()=>localStorage.setItem("gtnhnei_help_seen","1"));
  await page.goto("./"); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached();
+ await page.locator("#toolCalc").click(); await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
  await page.evaluate(({target,recipe})=>window.GTNH_CALC.planRecipe(target,recipe),{target,recipe});
 });
 test("material search and fluid filters keep calculations and exports unchanged",async({page},info)=>{

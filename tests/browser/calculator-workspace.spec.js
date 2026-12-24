@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 const target = "f:gregtech:liquid_epichlorhydrin", route = "r~7CR1mklsMhyejhfODug_QQ==";
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem("gtnhnei_help_seen", "1")); });
-async function ready(page, suffix = "") { await page.goto(`./${suffix}`); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); await page.locator("#toolCalc").click(); }
+async function ready(page, suffix = "") { await page.goto(`./${suffix}`); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); await page.locator("#toolCalc").click(); await expect(page.locator("#gtnhCalcOverlay")).toBeVisible(); }
 test("missing production entries export exact versioned coverage details without posting anything", async ({ page }) => {
   await ready(page);
   const id = await page.evaluate(() => { const good = window.GTNH_CATALOG.goods.find(g => g.id.startsWith("i:") && g.production.length === 0); window.GTNH_CALC.planItem(good.id); return good.id; });

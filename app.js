@@ -9,6 +9,7 @@ import {
 import { SearchQuery } from "./dist/searchQuery.js";
 import { loadDatasetSelection, loadSupplemental, atlasTileForIcon } from "./datasets.js";
 import { filterGoods, mountSearchFilters, defaultSearchFilters } from "./search-controls.js";
+import { installGoodsControls } from "./goods-controls.js";
 import { loadRepository, yieldToBrowser } from "./repository-loader.js";
 import { RecipeCatalog } from "./recipe-data.js";
 import { exportRecipeYaml } from "./recipe-export.js";
@@ -809,135 +810,7 @@ async function copyExactName(obj, x, y, anchor = null) {
   }
 }
 
-function attachControls(el, obj) {
-  let tapCount = 0;
-  let tapTimer = null;
-  let holdTimer = null;
-  let held = false;
-  let moved = false;
-  let startX = 0;
-  let startY = 0;
-  let lastTouchTime = 0;
-
-  function clearHold() {
-    if (holdTimer) {
-      clearTimeout(holdTimer);
-      holdTimer = null;
-    }
-  }
-
-  function startHold(x, y) {
-    held = false;
-    moved = false;
-    startX = x;
-    startY = y;
-
-    clearHold();
-
-    holdTimer = setTimeout(() => {
-      held = true;
-      copyExactName(obj, startX, startY, el);
-    }, 560);
-  }
-
-  function moveCheck(x, y) {
-    if (Math.abs(x - startX) > 10 || Math.abs(y - startY) > 10) {
-      moved = true;
-      clearHold();
-    }
-  }
-
-  el.addEventListener("mouseenter", (event) => {
-    showTip(obj, "Left click/tap: recipe • Right click/double tap: usage • Hold: copy", event.clientX, event.clientY, el);
-  });
-
-  el.addEventListener("contextmenu", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    // Mobile long-press fires contextmenu before the hold timer; that must
-    // not cancel the hold-copy or hijack the gesture into Usage. Only a
-    // real mouse right-click opens Usage here.
-    if (event.pointerType && event.pointerType !== "mouse") return;
-    clearHold();
-    openUsage(obj);
-  });
-
-  // Mouse / PC
-  el.addEventListener("mousedown", (event) => {
-    if (event.button !== 0) return;
-    startHold(event.clientX, event.clientY);
-  });
-
-  el.addEventListener("mousemove", (event) => {
-    moveCheck(event.clientX, event.clientY);
-  });
-
-  el.addEventListener("mouseup", clearHold);
-  el.addEventListener("mouseleave", clearHold);
-
-  el.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    // Ignore Android synthetic click after touch.
-    if (Date.now() - lastTouchTime < 700) return;
-
-    if (held) {
-      held = false;
-      return;
-    }
-
-    // PC left click should be instant. Use right click for usage.
-    openProduction(obj);
-  });
-
-  // Touch / mobile
-  el.addEventListener("touchstart", (event) => {
-    const t = event.touches[0];
-    lastTouchTime = Date.now();
-
-    showTip(obj, "Tap: recipe • Double tap: usage • Hold: copy", t.clientX, t.clientY, el);
-    startHold(t.clientX, t.clientY);
-  }, { passive: true });
-
-  el.addEventListener("touchmove", (event) => {
-    const t = event.touches[0];
-    moveCheck(t.clientX, t.clientY);
-  }, { passive: true });
-
-  el.addEventListener("pointercancel", clearHold);
-
-  el.addEventListener("touchend", (event) => {
-    clearHold();
-
-    if (held) {
-      held = false;
-      tapCount = 0;
-      return;
-    }
-
-    if (moved) {
-      tapCount = 0;
-      return;
-    }
-
-    tapCount++;
-
-    if (tapTimer) clearTimeout(tapTimer);
-
-    tapTimer = setTimeout(() => {
-      const count = tapCount;
-      tapCount = 0;
-      tapTimer = null;
-
-      if (count >= 2) {
-        openUsage(obj);
-      } else {
-        openProduction(obj);
-      }
-    }, 180);
-  }, { passive: true });
-}
+const attachControls = installGoodsControls(document.querySelector(".app"), { showTip, copyExactName, openProduction, openUsage });
 
 function amountText(io) {
   if (io.goods instanceof Fluid) return `${io.amount} L`;

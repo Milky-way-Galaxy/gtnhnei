@@ -78,6 +78,8 @@ export function openVersionComparison(catalog,id,mode="production") {
   const available=window.GTNH_DATASETS.manifest.datasets.filter(entry=>entry.available&&entry.id!==catalog.dataset.id);
   dialog.querySelector("#versionCompareGood").textContent=`${catalog.resolve(id)?.name||id} [${id}] · Active: ${catalog.dataset.label}`;
   dialog.querySelector("#versionCompareDataset").innerHTML=available.map(entry=>`<option value="${esc(entry.id)}">${esc(entry.label)}</option>`).join("");
+  const newest=[...available].sort((a,b)=>{const pa=a.packVersion.split(".").map(Number),pb=b.packVersion.split(".").map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){if((pb[i]||0)!==(pa[i]||0))return (pb[i]||0)-(pa[i]||0);}return 0;})[0];
+  if(newest)dialog.querySelector("#versionCompareDataset").value=newest.id;
   dialog.querySelector("#versionCompareRun").disabled=!available.length;dialog.querySelector("#versionCompareDownload").disabled=true;
   dialog.querySelector("#versionCompareStatus").textContent=available.length?"Choose Load dataset and compare to begin.":"No other verified dataset is installed.";
   dialog.showModal();

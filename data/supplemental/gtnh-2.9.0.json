@@ -7,6 +7,8 @@
       "sha256": "e2c5d87f2b2c28f5bf2e2af7cd3e81506d94278773f5f5e2dd99c5fdf29af3dd",
       "rocketRecipesClassSha256": "38b67a85c5425c232048e3a7c2672bb9ff5f98389cb97740d787fced2f339662",
       "verifiedIdenticalAcross": [
+        "1.1.107-GTNH-pre",
+        "1.1.113-GTNH",
         "1.1.121-GTNH",
         "1.1.137-GTNH",
         "1.1.144-GTNH",
@@ -16,6 +18,7 @@
     "newHorizonsCoreMod": {
       "file": "src/main/java/com/dreammaster/scripts/ScriptGalacticraft.java",
       "tagsCompared": [
+        "2.7.4",
         "2.8.0",
         "2.9.0"
       ],

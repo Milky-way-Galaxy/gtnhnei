@@ -42,7 +42,13 @@ stone buttons, black text fields, the bundled Minecraftia pixel font
 (no CSS button shadows), and the vanilla dark tooltip, sampled from the
 NEI recipebg/inventory textures and the vanilla button palette, rather
 than a complete replica of every GTNH
-machine GUI.
+machine GUI. Light panels scope both their direct text tokens and the shared
+Atlas aliases, while dark calculator, report, preview and stone-button islands
+retain pale text. The search field follows GTNH NEI's gray 2-pixel frame,
+black interior, focused/unfocused text colors and 2× widget geometry. Its
+placeholder keeps NEI's empty/blurred behavior but uses readable #909090 gray
+instead of the original nearly invisible #303030. Yellow remains reserved for
+NEI's separate inventory-highlight mode; Atlas does not fake that mode on focus.
 It uses the same verified item/fluid quantities,
 probabilities, slot positions and icon atlas as the other themes. Large crafting
 grids scroll locally, including 9×9 recipes. The palette is applied by a small

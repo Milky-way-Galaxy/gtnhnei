@@ -8,6 +8,50 @@ import { installIntro, openAtlasIntro } from "./seo-intro-close.js";
 import { openThemePicker } from "./theme-ui.js";
 
 let help;
+let feedbackStylePromise, feedbackModulePromise, feedbackOpenPromise;
+let feedbackModuleAttempts = 0;
+function loadFeedbackStyle() {
+  if (!feedbackStylePromise) {
+    feedbackStylePromise = new Promise((resolve, reject) => {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = new URL("feedback-hub.css", import.meta.url).href;
+      link.addEventListener("load", resolve, { once: true });
+      link.addEventListener("error", () => { link.remove(); reject(new Error("Feedback stylesheet failed to load.")); }, { once: true });
+      document.head.appendChild(link);
+    }).catch(error => { feedbackStylePromise = undefined; throw error; });
+  }
+  return feedbackStylePromise;
+}
+function loadFeedbackModule() {
+  if (!feedbackModulePromise) {
+    const url = new URL("./feedback-hub.js", import.meta.url);
+    if (feedbackModuleAttempts) url.searchParams.set("gtnh-atlas-retry", String(feedbackModuleAttempts));
+    feedbackModuleAttempts++;
+    feedbackModulePromise = (async () => {
+      await import(url.href);
+      // The side-effect script still honors its DOMContentLoaded guard when a
+      // very early click happens during document parsing.
+      if (document.readyState === "loading") await new Promise(resolve => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+    })().catch(error => { feedbackModulePromise = undefined; throw error; });
+  }
+  return feedbackModulePromise;
+}
+function openFeedback() {
+  if (feedbackOpenPromise) return feedbackOpenPromise;
+  feedbackOpenPromise = (async () => {
+    try {
+      await Promise.all([loadFeedbackStyle(), loadFeedbackModule()]);
+      if (typeof window.GTNH_FEEDBACK?.open !== "function") throw new Error("Feedback API is unavailable.");
+      window.GTNH_FEEDBACK.open();
+    } catch {
+      notify("Feedback could not load. Check your connection and try again.");
+    } finally {
+      feedbackOpenPromise = undefined;
+    }
+  })();
+  return feedbackOpenPromise;
+}
 function populateVersions(body, menu) {
   const info = window.GTNH_DATASETS;
   body.replaceChildren();
@@ -56,7 +100,7 @@ function install() {
     if (button.id === "toolTheme") openThemePicker();
     if (button.id === "toolOffline") openOfflineManager();
     if (button.id === "toolHelp") showHelp();
-    if (button.id === "gtfbOpen") { if (window.GTNH_FEEDBACK) window.GTNH_FEEDBACK.open(); else notify("Feedback is still loading. Try again shortly."); }
+    if (button.id === "gtfbOpen") void openFeedback();
     if (button.id === "toolAbout") openAtlasIntro(moreButton);
   });
   const updateTheme = () => {

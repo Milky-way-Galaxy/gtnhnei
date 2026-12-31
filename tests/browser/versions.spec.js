@@ -43,5 +43,6 @@ test("2.9 recipe permalinks render real recipes and route tools without loading 
   await expect(page.locator("#itemPermalink")).toHaveAttribute("href",/dataset=gtnh-2.9.0/);
   expect(downloaded).toHaveLength(1);expect(downloaded[0]).toContain("/data/gtnh-2.9.0/data.bin");
   await page.locator("#planCurrentItem").click();
+  await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   expect(await page.evaluate(()=>window.GTNH_CALC.getState().target)).toBe(target);
 });

@@ -1,5 +1,6 @@
 import { ItemLibrary } from "./item-library.js";
 import { createDialog, escapeHtml as esc, notify, downloadText } from "./ui-dialog.js";
+import { planItem as loadPlanItem } from "./calculator-loader.js";
 let dialog, tab = "favorites", visible = 60, matches = [], clearedFavorites = null;
 const library = () => {
   if (!window.GTNH_CATALOG) throw new Error("Recipe data is still loading.");
@@ -44,7 +45,7 @@ function render() {
         if (action === "copy") { try { await navigator.clipboard.writeText(good?.name || entry.name); notify("Item name copied."); } catch { notify("Clipboard unavailable. Select the item name and copy it manually."); } return; }
         if (action === "remove") { try { library().remove(entry.id, entry.name); changed(); } catch (error) { status.textContent = error.message; } return; }
         dialog.close();
-        if (action === "plan") window.GTNH_CALC?.planItem(entry.id);
+        if (action === "plan") await loadPlanItem(entry.id);
         else window.GTNHNEI_MAIN_API?.[action === "usage" ? "usage" : "recipe"](entry.id);
       }));
     });

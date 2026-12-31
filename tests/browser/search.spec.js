@@ -32,8 +32,8 @@ test("recipe permalinks preserve dataset, exact ID and usage mode and can open t
   await expect(page.locator("#status")).toContainText("Usage: Iron Ingot");
   await expect(page.locator("#itemPermalink")).toHaveAttribute("href",/dataset=gtnh-2.8.0.*item=i%3Aminecraft%3Airon_ingot%3A0.*view=usage/);
   await page.locator("#planCurrentItem").click();
-  expect(await page.evaluate(() => window.GTNH_CALC.getState().target)).toBe("i:minecraft:iron_ingot:0");
   await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
+  expect(await page.evaluate(() => window.GTNH_CALC.getState().target)).toBe("i:minecraft:iron_ingot:0");
 });
 test("grid supports arrow-key navigation and a single roving Tab stop", async ({ page }) => {
   await ready(page);

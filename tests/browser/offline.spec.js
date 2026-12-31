@@ -20,6 +20,7 @@ for (const version of ["2.8.0", "2.9.0"]) test(`a saved ${version} version reloa
   await expect(page.locator("#gtfbOverlay")).toHaveCSS("position", "fixed");
   await page.keyboard.press("Escape"); await expect(page.locator("#gtfbOverlay")).toBeHidden();
   await page.locator("#planCurrentItem").click();
+  await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   expect(await page.evaluate(() => window.GTNH_CALC.getPlan().target.id)).toBe(iron);
   await page.locator("#gtnhCalcClose").click(); await page.locator("#toolFav").click();
   await expect(page.locator("#itemLibraryList")).toContainText(iron);

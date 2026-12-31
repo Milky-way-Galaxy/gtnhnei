@@ -23,6 +23,7 @@ import { loadVerifiedDatabase } from "./database-cache.js";
 import { recordVisit, toggleFavorite, isFavorite } from "./library-ui.js";
 import { getPreference, setPreference } from "./preferences.js";
 import { createPopupMenu } from "./popup-menu.js";
+import { planItem as loadPlanItem, planRecipe as loadPlanRecipe } from "./calculator-loader.js";
 let itemActionsMenu;
 import { onRetry, setLoadState } from "./loaderguard.js";
 
@@ -617,7 +618,7 @@ function renderRecipes(obj, mode, push = true, linkedRecipeId = null) {
   }
   actions.appendChild(modes);
   const plan = document.createElement("button"); plan.type = "button"; plan.id = "planCurrentItem"; plan.textContent = "Plan";
-  plan.addEventListener("click", () => window.GTNH_CALC?.planItem?.(obj.id)); actions.appendChild(plan);
+  plan.addEventListener("click", () => { void loadPlanItem(obj.id); }); actions.appendChild(plan);
   if (/^[if]:/.test(obj.id)) {
     const favorite = document.createElement("button"); favorite.id = "favoriteCurrentItem"; favorite.type = "button";
     const sync = () => { const saved = isFavorite(obj.id); favorite.textContent = saved ? "★" : "☆"; favorite.setAttribute("aria-pressed", String(saved)); favorite.setAttribute("aria-label", "Favorite " + nameOf(obj)); favorite.title = saved ? "Remove from favorites" : "Add to favorites"; };
@@ -1255,7 +1256,7 @@ function recipeCardNei(recipe, navigationContext = null) {
   if (navigationContext.mode === "Production" && recipeMetrics(window.GTNH_CATALOG.recipe(recipe), navigationContext.obj).output > 0) {
     const button = document.createElement("button"); button.type = "button"; button.dataset.planRecipe = recipe.id; button.textContent = "Plan with this recipe";
     const targetId = navigationContext.obj.id;
-    button.addEventListener("click", () => { if (!window.GTNH_CALC?.planRecipe?.(targetId, recipe.id)) notify("Could not start this recipe plan. Check the calculator message or wait for it to load."); });
+    button.addEventListener("click", async () => { if (!await loadPlanRecipe(targetId, recipe.id)) notify("Could not start this recipe plan. Check the calculator message or wait for it to load."); });
     actions.appendChild(button);
   }
   card.appendChild(actions);

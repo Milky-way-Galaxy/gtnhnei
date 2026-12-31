@@ -1,4 +1,5 @@
 import { makerChoiceFor, makerRouteIndex } from "./maker-state.js";
+import { buildCalculator } from "./calculator-loader.js";
 /* === GTNH Maker Choice v1 === */
 /* Choose whether a needed material is an external input or produced by a selected route. */
 (() => {
@@ -451,11 +452,7 @@ import { makerChoiceFor, makerRouteIndex } from "./maker-state.js";
       window.GTNH_MATCALC?.calculate?.();
     } catch {}
 
-    try {
-      window.GTNH_CALC?.build?.();
-    } catch {}
-
-    setTimeout(decorate, 120);
+    void buildCalculator().then(() => setTimeout(decorate, 120));
   }
 
   function decorateMaterialCalculator() {

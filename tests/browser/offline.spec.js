@@ -13,6 +13,12 @@ for (const version of ["2.8.0", "2.9.0"]) test(`a saved ${version} version reloa
   await page.keyboard.press("Escape");
   await context.setOffline(true); await page.reload(); await ready(page);
   expect(await page.evaluate(() => window.GTNH_DATABASE_LOAD.source)).toBe("cache");
+  // Feedback was not opened before saving: its lazy module and stylesheet
+  // must both succeed for the first time from the offline shell.
+  await page.locator("#toolMore").click(); await page.locator("#gtfbOpen").click();
+  await expect(page.locator("#gtfbOverlay")).toBeVisible();
+  await expect(page.locator("#gtfbOverlay")).toHaveCSS("position", "fixed");
+  await page.keyboard.press("Escape"); await expect(page.locator("#gtfbOverlay")).toBeHidden();
   await page.locator("#planCurrentItem").click();
   expect(await page.evaluate(() => window.GTNH_CALC.getPlan().target.id)).toBe(iron);
   await page.locator("#gtnhCalcClose").click(); await page.locator("#toolFav").click();

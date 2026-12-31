@@ -168,11 +168,23 @@ export class Goods extends RecipeObject {
     get nbt() { return this.GetString(12); }
     get production() { return this.GetSlice(13); }
     get consumption() { return this.GetSlice(14); }
+    get _searchNameLower() {
+        if (this.__searchNameLower === undefined) this.__searchNameLower = this.name?.toLowerCase() ?? null;
+        return this.__searchNameLower;
+    }
+    get _searchModLower() {
+        if (this.__searchModLower === undefined) this.__searchModLower = this.mod?.toLowerCase() ?? null;
+        return this.__searchModLower;
+    }
+    get _searchTooltipLower() {
+        if (this.__searchTooltipLower === undefined) this.__searchTooltipLower = this.tooltip?.toLowerCase() ?? null;
+        return this.__searchTooltipLower;
+    }
     MatchSearchText(query) {
-        if (query.mod !== null && !this.mod.toLowerCase().includes(query.mod)) {
+        if (query.mod !== null && !this._searchModLower?.includes(query.mod)) {
             return false;
         }
-        return query.Match(this.name) || query.Match(this.tooltip);
+        return query.MatchLower(this._searchNameLower) || query.MatchLower(this._searchTooltipLower);
     }
 }
 export class Item extends Goods {

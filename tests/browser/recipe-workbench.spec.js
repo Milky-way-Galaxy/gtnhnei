@@ -25,12 +25,15 @@ test("real recipe filters combine voltage, ingredient IDs and ordering without l
   await page.locator("#search").fill("iron"); await expect(page.locator("#recipeWorkbench")).toBeHidden();
 });
 test("a real chosen recipe starts an exact plan and the previous factory draft survives reload", async ({ page }) => {
+  await page.locator("#toolCalc").click(); await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   const original = await page.evaluate(async ({ iron, epi }) => {
     const state = window.GTNH_CALC.getState(); Object.assign(state,{target:iron,amount:17,additionalTargets:[{target:epi,amount:3,unit:"L",machineCount:1}],inventory:{[iron]:5}});
     const { serializePlan } = await import(window.GTNH_MODULE_URL("./planner-state.js"));
     window.GTNH_CALC.import(serializePlan(state,window.GTNH_CATALOG.dataset)); return window.GTNH_CALC.getState();
   }, {iron,epi});
+  await page.locator("#gtnhCalcClose").click();
   await page.locator(`[data-plan-recipe="${route}"]`).click();
+  await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   expect(await page.evaluate(id=>window.GTNH_CALC.getState().routeChoices[id],epi)).toBe(route);
   expect(await page.evaluate(()=>window.GTNH_CALC.getPlan().knownEnergy)).toBe(19200);
   await page.locator('[data-calc-tab="planner"]').click(); await expect(page.locator("#calculatorRecipeBackup")).toBeVisible();

@@ -3,6 +3,7 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorag
 for (const version of ["2.8.0", "2.9.0"]) test(`real ${version} returned-cell loop requires explicit stock and exports format 4`, async ({ page }, info) => {
   test.setTimeout(90000);
   await page.goto(`./?dataset=gtnh-${version}`); await expect(page.locator('#bootLoader[data-state="ready"]')).toBeAttached(); await page.locator("#toolCalc").click();
+  await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   const anchor = await page.evaluate(version => {
     const catalog = window.GTNH_CATALOG, target = "f:gregtech:tetranitromethane", empty = "i:IC2:itemCellEmpty:0", filled = "i:gregtech:gt.metaitem.01:30641";
     const reactor = catalog.recipes(catalog.resolve(target)).find(r => r.machine === "Chemical Reactor" && r.durationTicks === 480 && r.eut === 120 && r.inputs.some(io => io.id === filled) && r.outputs.some(io => io.id === empty));

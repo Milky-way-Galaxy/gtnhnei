@@ -14,6 +14,7 @@ for(const [dataset,recipe] of [["gtnh-2.8.0","r~7CR1mklsMhyejhfODug_QQ=="],["gtn
   // asynchronous list rebuild has attached its first batch yet.
   await expect(page.locator("#recipePage .recipe").nth(1)).toBeAttached();
   await page.locator(`[data-plan-recipe="${recipe}"]`).click();
+  await expect(page.locator("#gtnhCalcOverlay")).toBeVisible();
   expect(await page.evaluate(id=>window.GTNH_CALC.getState().routeChoices[id],item)).toBe(recipe);
   expect(await page.evaluate(()=>window.GTNH_CALC.getPlan().knownEnergy)).toBe(19200);
  });
